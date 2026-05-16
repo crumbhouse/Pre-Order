@@ -98,26 +98,12 @@ export function PreOrder() {
       ref={sectionRef}
       style={{
         padding: 'clamp(80px, 10vw, 140px) 32px',
-        backgroundColor: '#0d0d0d',
+        backgroundColor: 'var(--crumb-bg)',
         position: 'relative',
         overflow: 'hidden',
       }}
     >
-      {/* Background */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          background: `
-            radial-gradient(ellipse at 20% 20%, rgba(200, 169, 126, 0.04) 0%, transparent 60%),
-            radial-gradient(ellipse at 80% 80%, rgba(212, 149, 106, 0.04) 0%, transparent 60%)
-          `,
-          pointerEvents: 'none',
-        }}
-      />
+
 
       <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
         {/* Header */}
@@ -140,7 +126,7 @@ export function PreOrder() {
               fontFamily: 'Playfair Display, serif',
               fontSize: 'clamp(36px, 5vw, 60px)',
               fontWeight: 700,
-              color: '#f5f0e8',
+              color: 'var(--crumb-text)',
               margin: '0 0 20px',
               lineHeight: 1.1,
             }}
@@ -202,7 +188,7 @@ export function PreOrder() {
                 style={{
                   fontFamily: 'Inter, sans-serif',
                   fontSize: '12px',
-                  color: 'rgba(245, 240, 232, 0.4)',
+                  color: 'var(--crumb-text-muted)',
                   letterSpacing: '0.5px',
                 }}
               >
@@ -243,7 +229,7 @@ export function PreOrder() {
               style={{
                 fontFamily: 'Inter, sans-serif',
                 fontSize: '11px',
-                color: 'rgba(245, 240, 232, 0.25)',
+                color: 'var(--crumb-text-muted)',
                 marginTop: '8px',
                 letterSpacing: '0.3px',
               }}
@@ -265,15 +251,28 @@ export function PreOrder() {
           {submitted ? (
             <SuccessState formData={formData} />
           ) : (
-            <form onSubmit={handleSubmit} noValidate>
+            <form onSubmit={handleSubmit} noValidate style={{ position: 'relative' }}>
+              {/* Shadow Layer */}
               <div
                 style={{
+                  position: 'absolute',
+                  inset: 0,
+                  borderRadius: '20px',
+                  boxShadow: 'var(--card-shadow-hover)',
+                  zIndex: 0,
+                  pointerEvents: 'none',
+                }}
+              />
+              <div
+                style={{
+                  position: 'relative',
                   padding: 'clamp(32px, 4vw, 56px)',
                   borderRadius: '20px',
-                  border: '1px solid rgba(200, 169, 126, 0.15)',
-                  background: 'rgba(14, 11, 7, 0.9)',
+                  border: '1px solid var(--glass-border)',
+                  background: 'rgba(var(--crumb-bg-rgb), 0.9)',
                   backdropFilter: 'blur(30px)',
-                  boxShadow: '0 30px 100px rgba(0,0,0,0.5), inset 0 1px 0 rgba(200,169,126,0.1)',
+                  WebkitBackdropFilter: 'blur(30px)',
+                  zIndex: 1,
                 }}
               >
                 {/* Form grid */}
@@ -332,7 +331,7 @@ export function PreOrder() {
                       fontWeight: 600,
                       letterSpacing: '2px',
                       textTransform: 'uppercase',
-                      color: 'rgba(245, 240, 232, 0.5)',
+                      color: 'var(--crumb-text-muted)',
                       display: 'block',
                       marginBottom: '12px',
                     }}
@@ -349,10 +348,10 @@ export function PreOrder() {
                           width: '56px',
                           height: '56px',
                           borderRadius: '10px',
-                          border: `1px solid ${formData.quantity === qty ? 'rgba(200, 169, 126, 0.6)' : 'rgba(200, 169, 126, 0.12)'}`,
+                          border: `1px solid ${formData.quantity === qty ? 'rgba(200, 169, 126, 0.6)' : 'var(--glass-border)'}`,
                           background: formData.quantity === qty
-                            ? 'rgba(200, 169, 126, 0.12)'
-                            : 'rgba(20, 16, 10, 0.8)',
+                            ? 'var(--glass-bg)'
+                            : 'rgba(var(--crumb-bg-rgb), 0.8)',
                           cursor: 'pointer',
                           transition: 'all 0.25s ease',
                           display: 'flex',
@@ -367,7 +366,7 @@ export function PreOrder() {
                             fontFamily: 'Playfair Display, serif',
                             fontSize: '20px',
                             fontWeight: 700,
-                            color: formData.quantity === qty ? '#c8a97e' : 'rgba(245, 240, 232, 0.4)',
+                            color: formData.quantity === qty ? 'var(--crumb-accent)' : 'var(--crumb-text-muted)',
                             transition: 'color 0.25s ease',
                             lineHeight: 1,
                           }}
@@ -379,7 +378,7 @@ export function PreOrder() {
                             fontFamily: 'Inter, sans-serif',
                             fontSize: '8px',
                             fontWeight: 500,
-                            color: formData.quantity === qty ? 'rgba(200, 169, 126, 0.6)' : 'rgba(245, 240, 232, 0.2)',
+                            color: formData.quantity === qty ? 'var(--crumb-accent)' : 'var(--crumb-muted)',
                             letterSpacing: '1px',
                             transition: 'color 0.25s ease',
                           }}
@@ -393,7 +392,7 @@ export function PreOrder() {
                     style={{
                       fontFamily: 'Inter, sans-serif',
                       fontSize: '12px',
-                      color: 'rgba(200, 169, 126, 0.5)',
+                      color: 'var(--crumb-text-muted)',
                       marginTop: '10px',
                     }}
                   >
@@ -410,7 +409,7 @@ export function PreOrder() {
                       fontWeight: 600,
                       letterSpacing: '2px',
                       textTransform: 'uppercase',
-                      color: errors.flavors ? '#d47060' : 'rgba(245, 240, 232, 0.5)',
+                      color: errors.flavors ? '#d47060' : 'var(--crumb-text-muted)',
                       display: 'block',
                       marginBottom: '12px',
                     }}
@@ -434,10 +433,10 @@ export function PreOrder() {
                           style={{
                             padding: '12px 14px',
                             borderRadius: '10px',
-                            border: `1px solid ${selected ? `${flavor.accent}60` : 'rgba(200, 169, 126, 0.1)'}`,
+                            border: `1px solid ${selected ? `${flavor.accent}60` : 'var(--glass-border)'}`,
                             background: selected
                               ? `${flavor.accent}12`
-                              : 'rgba(18, 14, 10, 0.7)',
+                              : 'rgba(var(--crumb-bg-rgb), 0.7)',
                             cursor: 'pointer',
                             textAlign: 'left',
                             transition: 'all 0.25s ease',
@@ -451,7 +450,7 @@ export function PreOrder() {
                               fontFamily: 'Inter, sans-serif',
                               fontSize: '11px',
                               fontWeight: selected ? 600 : 400,
-                              color: selected ? '#f5f0e8' : 'rgba(245, 240, 232, 0.5)',
+                              color: selected ? 'var(--crumb-text)' : 'var(--crumb-text-muted)',
                               lineHeight: 1.3,
                               transition: 'color 0.25s ease',
                             }}
@@ -547,7 +546,7 @@ export function PreOrder() {
                       style={{
                         fontFamily: 'Inter, sans-serif',
                         fontSize: '11px',
-                        color: 'rgba(245, 240, 232, 0.3)',
+                        color: 'var(--crumb-muted)',
                         letterSpacing: '0.5px',
                       }}
                     >
@@ -610,7 +609,7 @@ function FormField({
           fontWeight: 600,
           letterSpacing: '2px',
           textTransform: 'uppercase',
-          color: error ? '#d47060' : 'rgba(245, 240, 232, 0.5)',
+          color: error ? '#d47060' : 'var(--crumb-text-muted)',
           display: 'block',
           marginBottom: '8px',
           transition: 'color 0.2s ease',
@@ -635,10 +634,10 @@ function FormField({
               ? 'rgba(212, 112, 96, 0.5)'
               : focused
               ? 'rgba(200, 169, 126, 0.5)'
-              : 'rgba(200, 169, 126, 0.12)'
+              : 'var(--glass-border)'
           }`,
-          background: 'rgba(20, 16, 10, 0.8)',
-          color: '#f5f0e8',
+          background: 'rgba(var(--crumb-bg-rgb), 0.8)',
+          color: 'var(--crumb-text)',
           fontFamily: 'Inter, sans-serif',
           fontSize: '14px',
           fontWeight: 300,
@@ -667,17 +666,33 @@ function FormField({
 
 function SuccessState({ formData }: { formData: FormData }) {
   return (
-    <div
-      style={{
-        padding: 'clamp(40px, 5vw, 72px)',
-        borderRadius: '20px',
-        border: '1px solid rgba(200, 169, 126, 0.25)',
-        background: 'rgba(14, 11, 7, 0.95)',
-        backdropFilter: 'blur(30px)',
-        textAlign: 'center',
-        animation: 'fadeUpIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-      }}
-    >
+    <div style={{ position: 'relative' }}>
+      {/* Shadow Layer */}
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          borderRadius: '20px',
+          boxShadow: 'var(--card-shadow-hover)',
+          zIndex: 0,
+          pointerEvents: 'none',
+          animation: 'fadeUpIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        }}
+      />
+      <div
+        style={{
+          position: 'relative',
+          padding: 'clamp(40px, 5vw, 72px)',
+          borderRadius: '20px',
+          border: '1px solid var(--glass-border)',
+          background: 'rgba(var(--crumb-bg-rgb), 0.95)',
+          backdropFilter: 'blur(30px)',
+          WebkitBackdropFilter: 'blur(30px)',
+          textAlign: 'center',
+          animation: 'fadeUpIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+          zIndex: 1,
+        }}
+      >
       {/* Success icon */}
       <div
         style={{
@@ -702,7 +717,7 @@ function SuccessState({ formData }: { formData: FormData }) {
           fontFamily: 'Playfair Display, serif',
           fontSize: 'clamp(28px, 4vw, 40px)',
           fontWeight: 700,
-          color: '#f5f0e8',
+          color: 'var(--crumb-text)',
           margin: '0 0 16px',
           lineHeight: 1.2,
         }}
@@ -725,7 +740,7 @@ function SuccessState({ formData }: { formData: FormData }) {
           fontFamily: 'Inter, sans-serif',
           fontSize: '16px',
           fontWeight: 300,
-          color: 'rgba(245, 240, 232, 0.55)',
+          color: 'var(--crumb-text-muted)',
           lineHeight: 1.75,
           margin: '0 0 32px',
           maxWidth: '400px',
@@ -773,11 +788,12 @@ function SuccessState({ formData }: { formData: FormData }) {
         style={{
           fontFamily: 'Inter, sans-serif',
           fontSize: '13px',
-          color: 'rgba(245, 240, 232, 0.3)',
+          color: 'var(--crumb-text-muted)',
           lineHeight: 1.6,
         }}
       >
         Expected delivery: November 2025 · Batch #001
+      </div>
       </div>
     </div>
   );

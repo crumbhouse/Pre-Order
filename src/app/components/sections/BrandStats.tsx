@@ -44,9 +44,9 @@ export function BrandStats() {
   return (
     <section
       style={{
-        backgroundColor: '#0f0f0f',
-        borderTop: '1px solid rgba(200, 169, 126, 0.06)',
-        borderBottom: '1px solid rgba(200, 169, 126, 0.06)',
+        backgroundColor: 'var(--crumb-bg)',
+        borderTop: '1px solid var(--glass-border)',
+        borderBottom: '1px solid var(--glass-border)',
         padding: '40px 32px',
         position: 'relative',
         overflow: 'hidden',
@@ -70,7 +70,7 @@ export function BrandStats() {
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
           gap: '1px',
-          background: 'rgba(200, 169, 126, 0.06)',
+          background: 'var(--glass-border)',
           borderRadius: '12px',
           overflow: 'hidden',
         }}
@@ -81,7 +81,7 @@ export function BrandStats() {
             className="stat-item"
             style={{
               padding: '28px 24px',
-              background: 'rgba(10, 10, 10, 1)',
+              background: 'var(--crumb-bg)',
               textAlign: 'center',
               opacity: 0,
               position: 'relative',
@@ -115,7 +115,7 @@ export function BrandStats() {
                 fontWeight: 500,
                 letterSpacing: '2px',
                 textTransform: 'uppercase',
-                color: 'rgba(245, 240, 232, 0.35)',
+                color: 'var(--crumb-text-muted)',
               }}
             >
               {stat.label}

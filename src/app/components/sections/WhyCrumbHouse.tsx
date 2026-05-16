@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FEATURES } from '../../lib/constants';
 
 export function WhyCrumbHouse() {
@@ -61,25 +61,12 @@ export function WhyCrumbHouse() {
       ref={sectionRef}
       style={{
         padding: 'clamp(80px, 10vw, 140px) 32px',
-        backgroundColor: '#0a0a0a',
+        backgroundColor: 'var(--crumb-bg)',
         position: 'relative',
         overflow: 'hidden',
       }}
     >
-      {/* Background accent */}
-      <div
-        style={{
-          position: 'absolute',
-          top: '50%',
-          left: '50%',
-          transform: 'translate(-50%, -50%)',
-          width: '800px',
-          height: '800px',
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(200, 169, 126, 0.03) 0%, transparent 70%)',
-          pointerEvents: 'none',
-        }}
-      />
+
 
       <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
         {/* Section header */}
@@ -109,7 +96,7 @@ export function WhyCrumbHouse() {
               fontFamily: 'Playfair Display, serif',
               fontSize: 'clamp(36px, 5vw, 60px)',
               fontWeight: 700,
-              color: '#f5f0e8',
+              color: 'var(--crumb-text)',
               margin: '0 0 20px',
               lineHeight: 1.1,
             }}
@@ -133,7 +120,7 @@ export function WhyCrumbHouse() {
               fontFamily: 'Inter, sans-serif',
               fontSize: '16px',
               fontWeight: 300,
-              color: 'rgba(245, 240, 232, 0.5)',
+              color: 'var(--crumb-text-muted)',
               margin: '0 auto',
               maxWidth: '480px',
               lineHeight: 1.7,
@@ -167,115 +154,118 @@ interface Feature {
   stat: string;
   title: string;
   desc: string;
+  color?: string;
 }
 
 function FeatureCard({ feature, index }: { feature: Feature; index: number }) {
-  const cardRef = useRef<HTMLDivElement>(null);
+  const [isHovered, setIsHovered] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
 
-  const handleMouseEnter = () => {
-    if (!cardRef.current) return;
-    cardRef.current.style.transform = 'translateY(-6px)';
-    cardRef.current.style.borderColor = 'rgba(200, 169, 126, 0.4)';
-    cardRef.current.style.boxShadow = '0 20px 60px rgba(0, 0, 0, 0.4), 0 0 30px rgba(200, 169, 126, 0.06)';
-    cardRef.current.style.backgroundColor = 'rgba(25, 20, 15, 0.9)';
-  };
-
-  const handleMouseLeave = () => {
-    if (!cardRef.current) return;
-    cardRef.current.style.transform = 'translateY(0)';
-    cardRef.current.style.borderColor = 'rgba(200, 169, 126, 0.1)';
-    cardRef.current.style.boxShadow = '0 4px 30px rgba(0, 0, 0, 0.3)';
-    cardRef.current.style.backgroundColor = 'rgba(18, 14, 10, 0.8)';
-  };
+  const handleMouseMove = () => setIsHovered(true);
+  const handleMouseLeave = () => setIsHovered(false);
 
   return (
     <div
-      ref={cardRef}
+      ref={ref}
       className="feature-card"
-      onMouseEnter={handleMouseEnter}
+      onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{
-        opacity: 0,
-        padding: '36px 32px',
-        borderRadius: '12px',
-        border: '1px solid rgba(200, 169, 126, 0.1)',
-        background: 'rgba(18, 14, 10, 0.8)',
-        backdropFilter: 'blur(20px)',
-        transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
-        cursor: 'default',
+        borderRadius: '16px',
         position: 'relative',
-        overflow: 'hidden',
+        willChange: 'transform',
+        opacity: 0,
+        transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+        transform: isHovered ? 'translateY(-8px) scale(1.01)' : 'translateY(0) scale(1)',
       }}
     >
-      {/* Top accent line */}
+      {/* Shadow layer */}
       <div
         style={{
           position: 'absolute',
-          top: 0,
-          left: '32px',
-          width: '40px',
-          height: '2px',
-          background: 'linear-gradient(90deg, #c8a97e, transparent)',
-          borderRadius: '0 0 2px 2px',
+          inset: 0,
+          borderRadius: '16px',
+          boxShadow: isHovered ? 'var(--card-shadow-hover), 0 0 40px rgba(200, 169, 126, 0.1)' : 'var(--card-shadow)',
+          transition: 'box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+          pointerEvents: 'none',
+          zIndex: 0,
         }}
       />
 
-      {/* Icon */}
+      {/* Main card content */}
       <div
         style={{
-          fontSize: '28px',
-          marginBottom: '20px',
-          display: 'block',
+          position: 'relative',
+          padding: '40px 32px',
+          height: '100%',
+          borderRadius: '16px',
+          background: 'rgba(var(--crumb-bg-rgb), 0.7)',
+          border: `1px solid ${isHovered ? 'rgba(200, 169, 126, 0.5)' : 'var(--glass-border)'}`,
+          backdropFilter: 'blur(20px)',
+          WebkitBackdropFilter: 'blur(20px)',
+          overflow: 'hidden',
+          zIndex: 1,
+          transition: 'border-color 0.4s ease',
         }}
-        role="img"
-        aria-label={feature.title}
       >
-        {feature.icon}
-      </div>
 
-      {/* Stat */}
-      <div
-        style={{
-          fontFamily: 'Playfair Display, serif',
-          fontSize: '38px',
-          fontWeight: 700,
-          color: '#c8a97e',
-          lineHeight: 1,
-          marginBottom: '8px',
-          letterSpacing: '-1px',
-        }}
-      >
-        {feature.stat}
-      </div>
+        {/* Icon */}
+        <div
+          style={{
+            fontSize: '28px',
+            marginBottom: '20px',
+            display: 'block',
+          }}
+          role="img"
+          aria-label={feature.title}
+        >
+          {feature.icon}
+        </div>
 
-      {/* Title */}
-      <div
-        style={{
-          fontFamily: 'Inter, sans-serif',
-          fontSize: '14px',
-          fontWeight: 600,
-          letterSpacing: '1.5px',
-          textTransform: 'uppercase',
-          color: '#f5f0e8',
-          marginBottom: '12px',
-        }}
-      >
-        {feature.title}
-      </div>
+        {/* Stat */}
+        <div
+          style={{
+            fontFamily: 'Playfair Display, serif',
+            fontSize: '38px',
+            fontWeight: 700,
+            color: '#c8a97e',
+            lineHeight: 1,
+            marginBottom: '8px',
+            letterSpacing: '-1px',
+          }}
+        >
+          {feature.stat}
+        </div>
 
-      {/* Description */}
-      <p
-        style={{
-          fontFamily: 'Inter, sans-serif',
-          fontSize: '14px',
-          fontWeight: 300,
-          color: 'rgba(245, 240, 232, 0.5)',
-          lineHeight: 1.7,
-          margin: 0,
-        }}
-      >
-        {feature.desc}
-      </p>
+        {/* Title */}
+        <div
+          style={{
+            fontFamily: 'Inter, sans-serif',
+            fontSize: '14px',
+            fontWeight: 600,
+            letterSpacing: '1.5px',
+            textTransform: 'uppercase',
+            color: 'var(--crumb-text)',
+            marginBottom: '12px',
+          }}
+        >
+          {feature.title}
+        </div>
+
+        {/* Description */}
+        <p
+          style={{
+            fontFamily: 'Inter, sans-serif',
+            fontSize: '14px',
+            fontWeight: 300,
+            color: 'var(--crumb-text-muted)',
+            lineHeight: 1.7,
+            margin: 0,
+          }}
+        >
+          {feature.desc}
+        </p>
+      </div>
     </div>
   );
 }

@@ -63,7 +63,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
       style={{
         position: 'fixed',
         inset: 0,
-        backgroundColor: '#0a0a0a',
+        backgroundColor: 'var(--crumb-bg)',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
@@ -91,7 +91,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
           style={{
             fontSize: '42px',
             fontFamily: 'Playfair Display, serif',
-            color: '#f5f0e8',
+            color: 'var(--crumb-text)',
             fontWeight: 700,
             letterSpacing: '3px',
           }}

@@ -60,24 +60,12 @@ export function ProductShowcase() {
       ref={sectionRef}
       style={{
         padding: 'clamp(80px, 10vw, 140px) 32px',
-        backgroundColor: '#111111',
+        backgroundColor: 'var(--crumb-bg)',
         position: 'relative',
         overflow: 'hidden',
       }}
     >
-      {/* Background accent glow */}
-      <div
-        style={{
-          position: 'absolute',
-          top: '30%',
-          right: '-10%',
-          width: '600px',
-          height: '600px',
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(200, 169, 126, 0.06) 0%, transparent 70%)',
-          pointerEvents: 'none',
-        }}
-      />
+
 
       <div
         style={{
@@ -114,7 +102,7 @@ export function ProductShowcase() {
               fontFamily: 'Playfair Display, serif',
               fontSize: 'clamp(36px, 5vw, 60px)',
               fontWeight: 700,
-              color: '#f5f0e8',
+              color: 'var(--crumb-text)',
               margin: '0 0 24px',
               lineHeight: 1.1,
             }}
@@ -143,7 +131,7 @@ export function ProductShowcase() {
               fontFamily: 'Inter, sans-serif',
               fontSize: '16px',
               fontWeight: 300,
-              color: 'rgba(245, 240, 232, 0.55)',
+              color: 'var(--crumb-text-muted)',
               lineHeight: 1.8,
               margin: '0 0 40px',
               maxWidth: '420px',
@@ -177,8 +165,8 @@ export function ProductShowcase() {
                   width: '36px',
                   height: '36px',
                   borderRadius: '8px',
-                  background: 'rgba(200, 169, 126, 0.08)',
-                  border: '1px solid rgba(200, 169, 126, 0.12)',
+                  background: 'var(--glass-bg)',
+                  border: '1px solid var(--glass-border)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -193,7 +181,7 @@ export function ProductShowcase() {
                   fontFamily: 'Inter, sans-serif',
                   fontSize: '14px',
                   fontWeight: 400,
-                  color: 'rgba(245, 240, 232, 0.65)',
+                  color: 'var(--crumb-text)',
                   letterSpacing: '0.3px',
                 }}
               >
@@ -218,7 +206,7 @@ export function ProductShowcase() {
               overflow: 'hidden',
               aspectRatio: '4/5',
               position: 'relative',
-              border: '1px solid rgba(200, 169, 126, 0.1)',
+              border: '1px solid var(--glass-border)',
               boxShadow: '0 40px 100px rgba(0,0,0,0.6)',
             }}
           >
@@ -238,7 +226,7 @@ export function ProductShowcase() {
                 position: 'absolute',
                 inset: 0,
                 background: `
-                  linear-gradient(to top, rgba(10,10,10,0.5) 0%, transparent 40%),
+                  linear-gradient(to top, rgba(var(--crumb-bg-rgb),0.5) 0%, transparent 40%),
                   linear-gradient(135deg, rgba(200, 169, 126, 0.05) 0%, transparent 50%)
                 `,
               }}
@@ -253,8 +241,8 @@ export function ProductShowcase() {
               left: '-20px',
               padding: '20px 24px',
               borderRadius: '14px',
-              border: '1px solid rgba(200, 169, 126, 0.2)',
-              background: 'rgba(12, 9, 6, 0.92)',
+              border: '1px solid var(--glass-border)',
+              background: 'rgba(var(--crumb-bg-rgb), 0.92)',
               backdropFilter: 'blur(20px)',
               boxShadow: '0 20px 50px rgba(0,0,0,0.4)',
             }}
@@ -266,7 +254,7 @@ export function ProductShowcase() {
                 fontWeight: 600,
                 letterSpacing: '2px',
                 textTransform: 'uppercase',
-                color: 'rgba(245, 240, 232, 0.3)',
+                color: 'var(--crumb-text-muted)',
                 marginBottom: '6px',
               }}
             >
@@ -303,7 +291,7 @@ export function ProductShowcase() {
                       fontWeight: 500,
                       letterSpacing: '1.5px',
                       textTransform: 'uppercase',
-                      color: 'rgba(245, 240, 232, 0.3)',
+                      color: 'var(--crumb-text-muted)',
                     }}
                   >
                     {item.label}

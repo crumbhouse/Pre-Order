@@ -1,6 +1,9 @@
-import { useEffect, useRef } from 'react';
-import { CookieScene } from '../3d/CookieScene';
+import { lazy, Suspense, useEffect, useRef } from 'react';
 import { useMouseParallax } from '../../hooks/useMouseParallax';
+
+const CookieScene = lazy(() =>
+  import('../3d/CookieScene').then((module) => ({ default: module.CookieScene }))
+);
 
 interface HeroSectionProps {
   onPreOrderClick: () => void;
@@ -43,21 +46,10 @@ export function HeroSection({ onPreOrderClick }: HeroSectionProps) {
         display: 'flex',
         alignItems: 'center',
         overflow: 'hidden',
-        backgroundColor: '#0a0a0a',
+        backgroundColor: 'var(--crumb-bg)',
       }}
     >
-      {/* Background grain texture */}
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          opacity: 0.035,
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
-          backgroundSize: '180px',
-          zIndex: 0,
-          pointerEvents: 'none',
-        }}
-      />
+
 
       {/* Radial gradient glows */}
       <div
@@ -75,19 +67,7 @@ export function HeroSection({ onPreOrderClick }: HeroSectionProps) {
           transition: 'transform 0.1s ease-out',
         }}
       />
-      <div
-        style={{
-          position: 'absolute',
-          bottom: '10%',
-          left: '5%',
-          width: '500px',
-          height: '500px',
-          borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(200, 169, 126, 0.05) 0%, transparent 70%)',
-          zIndex: 0,
-          pointerEvents: 'none',
-        }}
-      />
+
 
       {/* Particle dots */}
       <div
@@ -124,7 +104,20 @@ export function HeroSection({ onPreOrderClick }: HeroSectionProps) {
           pointerEvents: 'none',
         }}
       >
-        <CookieScene mouseX={mouse.normalizedX} mouseY={mouse.normalizedY} />
+        <Suspense
+          fallback={
+            <div
+              style={{
+                width: '100%',
+                height: '100%',
+                background:
+                  'radial-gradient(circle at 62% 34%, rgba(212, 149, 106, 0.2), transparent 28%), radial-gradient(circle at 45% 62%, rgba(120, 72, 43, 0.24), transparent 40%)',
+              }}
+            />
+          }
+        >
+          <CookieScene mouseX={mouse.normalizedX} mouseY={mouse.normalizedY} />
+        </Suspense>
       </div>
 
       {/* Left gradient overlay */}
@@ -135,7 +128,7 @@ export function HeroSection({ onPreOrderClick }: HeroSectionProps) {
           top: 0,
           bottom: 0,
           width: '55%',
-          background: 'linear-gradient(to right, #0a0a0a 50%, transparent 100%)',
+          background: 'linear-gradient(to right, var(--crumb-bg) 50%, transparent 100%)',
           zIndex: 2,
           pointerEvents: 'none',
         }}
@@ -149,7 +142,7 @@ export function HeroSection({ onPreOrderClick }: HeroSectionProps) {
           left: 0,
           right: 0,
           height: '30%',
-          background: 'linear-gradient(to top, #0a0a0a, transparent)',
+          background: 'linear-gradient(to top, var(--crumb-bg), transparent)',
           zIndex: 2,
           pointerEvents: 'none',
         }}
@@ -218,7 +211,7 @@ export function HeroSection({ onPreOrderClick }: HeroSectionProps) {
                 fontSize: 'clamp(52px, 7vw, 92px)',
                 fontWeight: 900,
                 lineHeight: 1.0,
-                color: '#f5f0e8',
+                color: 'var(--crumb-text)',
                 margin: 0,
                 letterSpacing: '-1px',
               }}
@@ -238,7 +231,7 @@ export function HeroSection({ onPreOrderClick }: HeroSectionProps) {
                 Cookies
               </span>
               <br />
-              <span style={{ color: '#f5f0e8' }}>Reinvented.</span>
+              <span style={{ color: 'var(--crumb-text)' }}>Reinvented.</span>
             </h1>
           </div>
 
@@ -250,13 +243,13 @@ export function HeroSection({ onPreOrderClick }: HeroSectionProps) {
                 fontSize: 'clamp(16px, 1.8vw, 20px)',
                 fontWeight: 300,
                 lineHeight: 1.75,
-                color: 'rgba(245, 240, 232, 0.6)',
+                color: 'var(--crumb-text-muted)',
                 margin: 0,
                 maxWidth: '480px',
               }}
             >
               Freshly baked, protein-packed cookies that taste like your{' '}
-              <em style={{ color: 'rgba(245, 240, 232, 0.85)', fontStyle: 'italic' }}>
+              <em style={{ color: 'var(--crumb-text)', fontStyle: 'italic', opacity: 0.85 }}>
                 favorite cheat meal
               </em>{' '}
               — but fuel you like your{' '}
@@ -287,7 +280,7 @@ export function HeroSection({ onPreOrderClick }: HeroSectionProps) {
                 borderRadius: '2px',
                 border: 'none',
                 background: 'linear-gradient(135deg, #c8a97e, #d4956a)',
-                color: '#0a0a0a',
+                color: 'var(--crumb-bg)',
                 cursor: 'pointer',
                 transition: 'all 0.3s ease',
                 boxShadow: '0 0 30px rgba(200, 169, 126, 0.3), 0 4px 20px rgba(212, 149, 106, 0.2)',
@@ -314,19 +307,19 @@ export function HeroSection({ onPreOrderClick }: HeroSectionProps) {
                 letterSpacing: '1.5px',
                 padding: '18px 32px',
                 borderRadius: '2px',
-                border: '1px solid rgba(245, 240, 232, 0.15)',
+                border: '1px solid var(--glass-border)',
                 background: 'transparent',
-                color: 'rgba(245, 240, 232, 0.7)',
+                color: 'var(--crumb-text-muted)',
                 cursor: 'pointer',
                 transition: 'all 0.3s ease',
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = 'rgba(245, 240, 232, 0.4)';
-                e.currentTarget.style.color = '#f5f0e8';
+                e.currentTarget.style.borderColor = 'var(--crumb-text-muted)';
+                e.currentTarget.style.color = 'var(--crumb-text)';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'rgba(245, 240, 232, 0.15)';
-                e.currentTarget.style.color = 'rgba(245, 240, 232, 0.7)';
+                e.currentTarget.style.borderColor = 'var(--glass-border)';
+                e.currentTarget.style.color = 'var(--crumb-text-muted)';
               }}
             >
               Explore Flavors ↓
@@ -353,7 +346,7 @@ export function HeroSection({ onPreOrderClick }: HeroSectionProps) {
                     height: '30px',
                     borderRadius: '50%',
                     background: `hsl(${25 + i * 15}, 40%, ${20 + i * 5}%)`,
-                    border: '2px solid #0a0a0a',
+                    border: '2px solid var(--crumb-bg)',
                     marginLeft: i > 0 ? '-8px' : 0,
                     display: 'flex',
                     alignItems: 'center',
@@ -381,7 +374,7 @@ export function HeroSection({ onPreOrderClick }: HeroSectionProps) {
                 style={{
                   fontFamily: 'Inter, sans-serif',
                   fontSize: '11px',
-                  color: 'rgba(245, 240, 232, 0.45)',
+                  color: 'var(--crumb-text-muted)',
                   letterSpacing: '0.5px',
                 }}
               >

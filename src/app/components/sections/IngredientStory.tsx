@@ -60,22 +60,12 @@ export function IngredientStory() {
       ref={sectionRef}
       style={{
         padding: 'clamp(80px, 10vw, 140px) 32px',
-        backgroundColor: '#0d0d0d',
+        backgroundColor: 'var(--crumb-bg)',
         position: 'relative',
         overflow: 'hidden',
       }}
     >
-      {/* Background texture */}
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          opacity: 0.02,
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
-          backgroundSize: '180px',
-          pointerEvents: 'none',
-        }}
-      />
+
 
       <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
         {/* Header */}
@@ -98,7 +88,7 @@ export function IngredientStory() {
               fontFamily: 'Playfair Display, serif',
               fontSize: 'clamp(36px, 5vw, 60px)',
               fontWeight: 700,
-              color: '#f5f0e8',
+              color: 'var(--crumb-text)',
               margin: '0 0 20px',
               lineHeight: 1.1,
             }}
@@ -122,7 +112,7 @@ export function IngredientStory() {
               fontFamily: 'Inter, sans-serif',
               fontSize: '16px',
               fontWeight: 300,
-              color: 'rgba(245, 240, 232, 0.5)',
+              color: 'var(--crumb-text-muted)',
               margin: '0 auto',
               maxWidth: '440px',
               lineHeight: 1.7,
@@ -155,26 +145,29 @@ export function IngredientStory() {
                   gap: '16px',
                   padding: '20px 24px',
                   borderRadius: '10px',
-                  border: `1px solid ${i === activeIndex ? 'rgba(200, 169, 126, 0.5)' : 'rgba(200, 169, 126, 0.08)'}`,
+                  border: `1px solid ${i === activeIndex ? 'var(--crumb-accent)' : 'var(--glass-border)'}`,
                   background: i === activeIndex
-                    ? 'rgba(200, 169, 126, 0.08)'
-                    : 'rgba(15, 12, 8, 0.6)',
+                    ? 'rgba(var(--crumb-bg-rgb), 0.95)'
+                    : 'rgba(var(--crumb-bg-rgb), 0.6)',
                   cursor: 'pointer',
                   textAlign: 'left',
                   transition: 'all 0.35s cubic-bezier(0.16, 1, 0.3, 1)',
                   backdropFilter: 'blur(10px)',
                   transform: i === activeIndex ? 'translateX(6px)' : 'translateX(0)',
+                  position: 'relative',
                 }}
                 onMouseEnter={(e) => {
                   if (i !== activeIndex) {
-                    e.currentTarget.style.borderColor = 'rgba(200, 169, 126, 0.2)';
-                    e.currentTarget.style.background = 'rgba(200, 169, 126, 0.04)';
+                    e.currentTarget.style.borderColor = 'var(--crumb-accent)';
+                    e.currentTarget.style.background = 'rgba(var(--crumb-bg-rgb), 0.8)';
+                    e.currentTarget.style.transform = 'translateX(6px)';
                   }
                 }}
                 onMouseLeave={(e) => {
                   if (i !== activeIndex) {
-                    e.currentTarget.style.borderColor = 'rgba(200, 169, 126, 0.08)';
-                    e.currentTarget.style.background = 'rgba(15, 12, 8, 0.6)';
+                    e.currentTarget.style.borderColor = 'var(--glass-border)';
+                    e.currentTarget.style.background = 'rgba(var(--crumb-bg-rgb), 0.6)';
+                    e.currentTarget.style.transform = 'translateX(0)';
                   }
                 }}
               >
@@ -185,7 +178,7 @@ export function IngredientStory() {
                     height: '32px',
                     borderRadius: '2px',
                     background: i === activeIndex
-                      ? 'linear-gradient(180deg, #c8a97e, #d4956a)'
+                      ? 'var(--crumb-accent)'
                       : 'transparent',
                     transition: 'all 0.35s ease',
                     flexShrink: 0,
@@ -200,7 +193,7 @@ export function IngredientStory() {
                       fontFamily: 'Inter, sans-serif',
                       fontSize: '14px',
                       fontWeight: 600,
-                      color: i === activeIndex ? '#f5f0e8' : 'rgba(245, 240, 232, 0.6)',
+                      color: i === activeIndex ? 'var(--crumb-text)' : 'var(--crumb-text-muted)',
                       letterSpacing: '0.5px',
                       marginBottom: '2px',
                       transition: 'color 0.3s ease',
@@ -213,7 +206,7 @@ export function IngredientStory() {
                       fontFamily: 'Inter, sans-serif',
                       fontSize: '12px',
                       fontWeight: 400,
-                      color: i === activeIndex ? '#c8a97e' : 'rgba(200, 169, 126, 0.4)',
+                      color: i === activeIndex ? 'var(--crumb-accent)' : 'var(--crumb-muted)',
                       transition: 'color 0.3s ease',
                     }}
                   >
@@ -225,7 +218,7 @@ export function IngredientStory() {
                 <div
                   style={{
                     marginLeft: 'auto',
-                    color: i === activeIndex ? '#c8a97e' : 'transparent',
+                    color: i === activeIndex ? 'var(--crumb-accent)' : 'transparent',
                     fontSize: '14px',
                     transition: 'all 0.3s ease',
                     transform: i === activeIndex ? 'translateX(0)' : 'translateX(-8px)',
@@ -253,7 +246,8 @@ export function IngredientStory() {
                 aspectRatio: '4/3',
                 marginBottom: '32px',
                 position: 'relative',
-                border: '1px solid rgba(200, 169, 126, 0.1)',
+                border: '1px solid var(--glass-border)',
+                boxShadow: 'var(--card-shadow)',
               }}
             >
               <ImageWithFallback
@@ -271,7 +265,7 @@ export function IngredientStory() {
                 style={{
                   position: 'absolute',
                   inset: 0,
-                  background: 'linear-gradient(to top, rgba(10, 10, 10, 0.7) 0%, transparent 50%)',
+                  background: 'linear-gradient(to top, rgba(var(--crumb-bg-rgb), 0.7) 0%, transparent 50%)',
                 }}
               />
               {/* Badge */}
@@ -283,11 +277,12 @@ export function IngredientStory() {
                   display: 'flex',
                   alignItems: 'center',
                   gap: '8px',
-                  background: 'rgba(10, 10, 10, 0.7)',
+                  background: 'rgba(var(--crumb-bg-rgb), 0.7)',
                   backdropFilter: 'blur(10px)',
                   borderRadius: '100px',
                   padding: '8px 16px',
-                  border: '1px solid rgba(200, 169, 126, 0.2)',
+                  border: '1px solid var(--glass-border)',
+                  boxShadow: '0 4px 12px rgba(0,0,0,0.1)',
                 }}
               >
                 <span style={{ fontSize: '16px' }}>{active.icon}</span>
@@ -296,7 +291,7 @@ export function IngredientStory() {
                     fontFamily: 'Inter, sans-serif',
                     fontSize: '12px',
                     fontWeight: 600,
-                    color: '#f5f0e8',
+                    color: 'var(--crumb-text)',
                   }}
                 >
                   {active.name}
@@ -311,7 +306,7 @@ export function IngredientStory() {
                 fontSize: '11px',
                 fontWeight: 600,
                 letterSpacing: '3px',
-                color: '#c8a97e',
+                color: 'var(--crumb-accent)',
                 textTransform: 'uppercase',
                 marginBottom: '12px',
               }}
@@ -324,7 +319,7 @@ export function IngredientStory() {
                 fontSize: '22px',
                 fontWeight: 400,
                 lineHeight: 1.6,
-                color: 'rgba(245, 240, 232, 0.85)',
+                color: 'var(--crumb-text)',
                 margin: 0,
               }}
             >

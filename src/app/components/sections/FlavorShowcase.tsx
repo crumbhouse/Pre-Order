@@ -21,47 +21,70 @@ function FlavorCard({ flavor, index, isActive, onClick }: {
         flexShrink: 0,
         width: 'clamp(280px, 28vw, 340px)',
         borderRadius: '16px',
-        border: `1px solid ${isActive ? 'rgba(200, 169, 126, 0.5)' : 'rgba(200, 169, 126, 0.1)'}`,
-        background: isActive
-          ? 'rgba(25, 20, 12, 0.95)'
-          : 'rgba(15, 12, 8, 0.7)',
-        backdropFilter: 'blur(20px)',
-        cursor: 'pointer',
         position: 'relative',
-        overflow: 'hidden',
+        cursor: 'pointer',
         willChange: 'transform',
-        boxShadow: isActive
-          ? `0 24px 60px rgba(0,0,0,0.6), 0 0 40px rgba(200, 169, 126, 0.08)`
-          : '0 4px 30px rgba(0,0,0,0.3)',
-        transition: 'border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease',
         opacity: 0,
         animation: `flavorCardIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) ${index * 80 + 200}ms forwards`,
       }}
     >
-      {/* Gradient background */}
+      {/* Shadow layer - separated to prevent square shadow bug with backdrop-filter */}
       <div
         style={{
           position: 'absolute',
           inset: 0,
-          background: `linear-gradient(135deg, ${flavor.colorFrom}, ${flavor.colorTo})`,
-          opacity: isActive ? 0.15 : 0.08,
-          transition: 'opacity 0.3s ease',
+          borderRadius: '16px',
+          boxShadow: isActive
+            ? 'var(--card-shadow-active)'
+            : 'var(--card-shadow)',
+          transition: 'box-shadow 0.3s ease',
+          pointerEvents: 'none',
+          zIndex: 0,
         }}
       />
 
-      {/* Active indicator */}
-      {isActive && (
+      {/* Main card content with blur and overflow clipping */}
+      <div
+        style={{
+          position: 'relative',
+          width: '100%',
+          height: '100%',
+          borderRadius: '16px',
+          border: `1px solid ${isActive ? 'var(--crumb-accent)' : 'var(--glass-border)'}`,
+          background: isActive
+            ? 'rgba(var(--crumb-bg-rgb), 0.95)'
+            : 'rgba(var(--crumb-bg-rgb), 0.7)',
+          backdropFilter: 'blur(20px)',
+          WebkitBackdropFilter: 'blur(20px)',
+          overflow: 'hidden',
+          transition: 'border-color 0.3s ease, background 0.3s ease',
+          zIndex: 1,
+        }}
+      >
+        {/* Gradient background */}
         <div
           style={{
             position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
-            height: '2px',
-            background: `linear-gradient(90deg, transparent, ${flavor.accent}, transparent)`,
+            inset: 0,
+            background: `linear-gradient(135deg, ${flavor.accent}40, transparent)`,
+            opacity: isActive ? 0.4 : 0.15,
+            transition: 'opacity 0.3s ease',
           }}
         />
-      )}
+
+        {/* Active indicator */}
+        {isActive && (
+          <div
+            style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              height: '2px',
+              background: `linear-gradient(90deg, transparent, ${flavor.accent}, transparent)`,
+            }}
+          />
+        )}
 
       {/* 3D Cookie */}
       <div style={{ height: '180px', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
@@ -104,7 +127,7 @@ function FlavorCard({ flavor, index, isActive, onClick }: {
             fontFamily: 'Playfair Display, serif',
             fontSize: '24px',
             fontWeight: 700,
-            color: '#f5f0e8',
+            color: 'var(--crumb-text)',
             margin: '0 0 8px',
             lineHeight: 1.2,
           }}
@@ -118,7 +141,7 @@ function FlavorCard({ flavor, index, isActive, onClick }: {
             fontFamily: 'Inter, sans-serif',
             fontSize: '13px',
             fontWeight: 300,
-            color: 'rgba(245, 240, 232, 0.5)',
+            color: 'var(--crumb-text-muted)',
             lineHeight: 1.6,
             margin: '0 0 20px',
           }}
@@ -159,7 +182,7 @@ function FlavorCard({ flavor, index, isActive, onClick }: {
                   fontWeight: 500,
                   letterSpacing: '1.5px',
                   textTransform: 'uppercase',
-                  color: 'rgba(245, 240, 232, 0.3)',
+                  color: 'var(--crumb-text-muted)',
                 }}
               >
                 {item.label}
@@ -167,6 +190,7 @@ function FlavorCard({ flavor, index, isActive, onClick }: {
             </div>
           ))}
         </div>
+      </div>
       </div>
     </div>
   );
@@ -227,7 +251,7 @@ export function FlavorShowcase() {
       ref={sectionRef}
       style={{
         padding: 'clamp(80px, 10vw, 140px) 0',
-        backgroundColor: '#0d0d0d',
+        backgroundColor: 'var(--crumb-bg)',
         position: 'relative',
         overflow: 'hidden',
       }}
@@ -277,7 +301,7 @@ export function FlavorShowcase() {
                 fontFamily: 'Playfair Display, serif',
                 fontSize: 'clamp(36px, 5vw, 60px)',
                 fontWeight: 700,
-                color: '#f5f0e8',
+                color: 'var(--crumb-text)',
                 margin: 0,
                 lineHeight: 1.1,
               }}
@@ -301,7 +325,7 @@ export function FlavorShowcase() {
             style={{
               fontFamily: 'Inter, sans-serif',
               fontSize: '13px',
-              color: 'rgba(245, 240, 232, 0.35)',
+              color: 'var(--crumb-text-muted)',
               letterSpacing: '0.5px',
               maxWidth: '220px',
               lineHeight: 1.6,
@@ -326,7 +350,8 @@ export function FlavorShowcase() {
           overflowX: 'auto',
           paddingLeft: 'clamp(24px, 5vw, 80px)',
           paddingRight: 'clamp(24px, 5vw, 80px)',
-          paddingBottom: '24px',
+          paddingTop: '20px',
+          paddingBottom: '48px',
           cursor: isDragging ? 'grabbing' : 'grab',
           scrollbarWidth: 'none',
           msOverflowStyle: 'none',

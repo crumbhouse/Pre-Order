@@ -28,7 +28,7 @@ export default function App() {
   return (
     <div
       style={{
-        backgroundColor: '#0a0a0a',
+        backgroundColor: 'var(--crumb-bg)',
         minHeight: '100vh',
         fontFamily: 'Inter, sans-serif',
         overflowX: 'hidden',
@@ -46,12 +46,12 @@ export default function App() {
 
         html {
           scroll-behavior: smooth;
-          background-color: #0a0a0a;
+          background-color: var(--crumb-bg);
         }
 
         body {
-          background-color: #0a0a0a !important;
-          color: #f5f0e8;
+          background-color: var(--crumb-bg) !important;
+          color: var(--crumb-text);
           overflow-x: hidden;
           -webkit-font-smoothing: antialiased;
           -moz-osx-font-smoothing: grayscale;
@@ -59,16 +59,16 @@ export default function App() {
 
         ::selection {
           background: rgba(200, 169, 126, 0.25);
-          color: #f5f0e8;
+          color: var(--crumb-text);
         }
 
         ::-webkit-scrollbar {
           width: 6px;
-          background: #0a0a0a;
+          background: var(--crumb-bg);
         }
 
         ::-webkit-scrollbar-track {
-          background: #0a0a0a;
+          background: var(--crumb-bg);
         }
 
         ::-webkit-scrollbar-thumb {
@@ -82,7 +82,7 @@ export default function App() {
 
         /* Input placeholder */
         input::placeholder {
-          color: rgba(245, 240, 232, 0.25) !important;
+          color: var(--crumb-text-muted) !important;
         }
 
         /* Section transition overlays */
@@ -97,7 +97,7 @@ export default function App() {
           left: 0;
           right: 0;
           height: 80px;
-          background: linear-gradient(to bottom, transparent, #0a0a0a);
+          background: linear-gradient(to bottom, transparent, var(--crumb-bg));
           pointer-events: none;
           z-index: 1;
         }

@@ -11,199 +11,201 @@ function MacroCard({
   triggered: boolean;
   index: number;
 }) {
+  const [isHovered, setIsHovered] = useState(false);
   const count = useCountUp(macro.value, 1800, 0, triggered);
   const percentage = Math.round((macro.value / macro.max) * 100);
   const cardRef = useRef<HTMLDivElement>(null);
 
-  const handleMouseEnter = () => {
-    if (!cardRef.current) return;
-    cardRef.current.style.transform = 'translateY(-8px) scale(1.01)';
-    cardRef.current.style.borderColor = `${macro.color}50`;
-    cardRef.current.style.boxShadow = `0 24px 60px rgba(0,0,0,0.5), 0 0 40px ${macro.color}10`;
-  };
-
-  const handleMouseLeave = () => {
-    if (!cardRef.current) return;
-    cardRef.current.style.transform = 'translateY(0) scale(1)';
-    cardRef.current.style.borderColor = 'rgba(200, 169, 126, 0.1)';
-    cardRef.current.style.boxShadow = '0 4px 30px rgba(0,0,0,0.3)';
-  };
+  const handleMouseEnter = () => setIsHovered(true);
+  const handleMouseLeave = () => setIsHovered(false);
 
   return (
     <div
       ref={cardRef}
       style={{
-        padding: '40px 36px',
-        borderRadius: '16px',
-        border: '1px solid rgba(200, 169, 126, 0.1)',
-        background: 'rgba(16, 12, 8, 0.85)',
-        backdropFilter: 'blur(20px)',
-        transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
-        cursor: 'default',
         position: 'relative',
-        overflow: 'hidden',
+        transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+        cursor: 'default',
         opacity: 0,
         animation: triggered
           ? `fadeUpIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) ${index * 100}ms forwards`
           : 'none',
+        transform: isHovered ? 'translateY(-8px) scale(1.01)' : 'translateY(0) scale(1)',
+        borderRadius: '16px',
       }}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
-      {/* Background glow */}
+      {/* Shadow layer */}
       <div
         style={{
           position: 'absolute',
-          bottom: '-40px',
-          right: '-40px',
-          width: '200px',
-          height: '200px',
-          borderRadius: '50%',
-          background: `radial-gradient(circle, ${macro.color}08 0%, transparent 70%)`,
+          inset: 0,
+          borderRadius: '16px',
+          boxShadow: isHovered ? `var(--card-shadow-hover), 0 0 40px ${macro.color}10` : 'var(--card-shadow)',
+          transition: 'box-shadow 0.4s ease',
           pointerEvents: 'none',
+          zIndex: 0,
         }}
       />
 
-      {/* Label */}
+      {/* Main card content */}
       <div
         style={{
-          fontFamily: 'Inter, sans-serif',
-          fontSize: '11px',
-          fontWeight: 600,
-          letterSpacing: '3px',
-          textTransform: 'uppercase',
-          color: 'rgba(245, 240, 232, 0.4)',
-          marginBottom: '20px',
+          position: 'relative',
+          padding: '32px 24px',
+          height: '100%',
+          borderRadius: '16px',
+          background: 'rgba(var(--crumb-bg-rgb), 0.85)',
+          border: `1px solid ${isHovered ? `${macro.color}50` : 'var(--glass-border)'}`,
+          backdropFilter: 'blur(20px)',
+          WebkitBackdropFilter: 'blur(20px)',
+          overflow: 'hidden',
+          zIndex: 1,
+          transition: 'border-color 0.4s ease',
         }}
       >
-        {macro.label}
-      </div>
-
-      {/* Value */}
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'baseline',
-          gap: '6px',
-          marginBottom: '8px',
-        }}
-      >
-        <span
-          style={{
-            fontFamily: 'Playfair Display, serif',
-            fontSize: 'clamp(52px, 6vw, 72px)',
-            fontWeight: 700,
-            color: macro.color,
-            lineHeight: 1,
-            letterSpacing: '-2px',
-          }}
-        >
-          {count}
-        </span>
-        <span
+        {/* Label */}
+        <div
           style={{
             fontFamily: 'Inter, sans-serif',
-            fontSize: '18px',
-            fontWeight: 500,
-            color: `${macro.color}80`,
+            fontSize: '11px',
+            fontWeight: 600,
+            letterSpacing: '3px',
+            textTransform: 'uppercase',
+            color: 'var(--crumb-text-muted)',
+            marginBottom: '20px',
           }}
         >
-          {macro.unit}
-        </span>
-      </div>
+          {macro.label}
+        </div>
 
-      {/* Per serving */}
-      <div
-        style={{
-          fontFamily: 'Inter, sans-serif',
-          fontSize: '12px',
-          fontWeight: 400,
-          color: 'rgba(245, 240, 232, 0.3)',
-          marginBottom: '32px',
-          letterSpacing: '0.5px',
-        }}
-      >
-        {macro.desc}
-      </div>
-
-      {/* Progress bar */}
-      <div>
+        {/* Value */}
         <div
           style={{
             display: 'flex',
-            justifyContent: 'space-between',
+            alignItems: 'baseline',
+            gap: '6px',
             marginBottom: '8px',
           }}
         >
           <span
             style={{
-              fontFamily: 'Inter, sans-serif',
-              fontSize: '10px',
-              color: 'rgba(245, 240, 232, 0.25)',
-              letterSpacing: '1px',
+              fontFamily: 'Playfair Display, serif',
+              fontSize: 'clamp(52px, 6vw, 72px)',
+              fontWeight: 700,
+              color: macro.color,
+              lineHeight: 1,
+              letterSpacing: '-2px',
             }}
           >
-            Daily Reference
+            {count}
           </span>
           <span
             style={{
               fontFamily: 'Inter, sans-serif',
-              fontSize: '10px',
-              color: macro.color,
-              fontWeight: 600,
-              letterSpacing: '0.5px',
+              fontSize: '18px',
+              fontWeight: 500,
+              color: `${macro.color}80`,
             }}
           >
-            {percentage}%
+            {macro.unit}
           </span>
         </div>
+
+        {/* Per serving */}
         <div
           style={{
-            height: '3px',
-            backgroundColor: 'rgba(245, 240, 232, 0.06)',
-            borderRadius: '3px',
-            overflow: 'hidden',
+            fontFamily: 'Inter, sans-serif',
+            fontSize: '12px',
+            fontWeight: 400,
+            color: 'var(--crumb-text-muted)',
+            marginBottom: '32px',
+            letterSpacing: '0.5px',
           }}
         >
+          {macro.desc}
+        </div>
+
+        {/* Progress bar */}
+        <div>
           <div
             style={{
-              height: '100%',
-              width: triggered ? `${percentage}%` : '0%',
-              background: `linear-gradient(90deg, ${macro.color}, ${macro.color}cc)`,
-              borderRadius: '3px',
-              transition: `width 1.8s cubic-bezier(0.16, 1, 0.3, 1) ${index * 100 + 200}ms`,
-              boxShadow: `0 0 8px ${macro.color}60`,
+              display: 'flex',
+              justifyContent: 'space-between',
+              marginBottom: '8px',
             }}
-          />
-        </div>
-      </div>
-
-      {/* Circular progress indicator */}
-      <div
-        style={{
-          position: 'absolute',
-          top: '32px',
-          right: '32px',
-        }}
-      >
-        <svg width="48" height="48" viewBox="0 0 48 48" style={{ transform: 'rotate(-90deg)' }}>
-          <circle cx="24" cy="24" r="20" fill="none" stroke="rgba(245,240,232,0.05)" strokeWidth="2" />
-          <circle
-            cx="24"
-            cy="24"
-            r="20"
-            fill="none"
-            stroke={macro.color}
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeDasharray={`${2 * Math.PI * 20}`}
-            strokeDashoffset={triggered ? `${2 * Math.PI * 20 * (1 - percentage / 100)}` : `${2 * Math.PI * 20}`}
+          >
+            <span
+              style={{
+                fontFamily: 'Inter, sans-serif',
+                fontSize: '10px',
+                color: 'var(--crumb-text-muted)',
+                letterSpacing: '1px',
+              }}
+            >
+              Daily Reference
+            </span>
+            <span
+              style={{
+                fontFamily: 'Inter, sans-serif',
+                fontSize: '10px',
+                color: macro.color,
+                fontWeight: 600,
+                letterSpacing: '0.5px',
+              }}
+            >
+              {percentage}%
+            </span>
+          </div>
+          <div
             style={{
-              transition: `stroke-dashoffset 1.8s cubic-bezier(0.16, 1, 0.3, 1) ${index * 100 + 200}ms`,
-              opacity: 0.7,
+              height: '3px',
+              backgroundColor: 'var(--glass-border)',
+              borderRadius: '3px',
+              overflow: 'hidden',
             }}
-          />
-        </svg>
+          >
+            <div
+              style={{
+                height: '100%',
+                width: triggered ? `${percentage}%` : '0%',
+                background: `linear-gradient(90deg, ${macro.color}, ${macro.color}cc)`,
+                borderRadius: '3px',
+                transition: `width 1.8s cubic-bezier(0.16, 1, 0.3, 1) ${index * 100 + 200}ms`,
+                boxShadow: `0 0 8px ${macro.color}60`,
+              }}
+            />
+          </div>
+        </div>
+
+        {/* Circular progress indicator */}
+        <div
+          style={{
+            position: 'absolute',
+            top: '32px',
+            right: '32px',
+          }}
+        >
+          <svg width="48" height="48" viewBox="0 0 48 48" style={{ transform: 'rotate(-90deg)' }}>
+            <circle cx="24" cy="24" r="20" fill="none" stroke="var(--glass-border)" strokeWidth="2" />
+            <circle
+              cx="24"
+              cy="24"
+              r="20"
+              fill="none"
+              stroke={macro.color}
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeDasharray={`${2 * Math.PI * 20}`}
+              strokeDashoffset={triggered ? `${2 * Math.PI * 20 * (1 - percentage / 100)}` : `${2 * Math.PI * 20}`}
+              style={{
+                transition: `stroke-dashoffset 1.8s cubic-bezier(0.16, 1, 0.3, 1) ${index * 100 + 200}ms`,
+                opacity: 0.7,
+              }}
+            />
+          </svg>
+        </div>
       </div>
     </div>
   );
@@ -243,7 +245,7 @@ export function MacroNutrition() {
       ref={sectionRef}
       style={{
         padding: 'clamp(80px, 10vw, 140px) 32px',
-        backgroundColor: '#0a0a0a',
+        backgroundColor: 'var(--crumb-bg)',
         position: 'relative',
         overflow: 'hidden',
       }}
@@ -285,7 +287,7 @@ export function MacroNutrition() {
               fontFamily: 'Playfair Display, serif',
               fontSize: 'clamp(36px, 5vw, 60px)',
               fontWeight: 700,
-              color: '#f5f0e8',
+              color: 'var(--crumb-text)',
               margin: '0 0 20px',
               lineHeight: 1.1,
             }}
@@ -309,7 +311,7 @@ export function MacroNutrition() {
               fontFamily: 'Inter, sans-serif',
               fontSize: '16px',
               fontWeight: 300,
-              color: 'rgba(245, 240, 232, 0.5)',
+              color: 'var(--crumb-text-muted)',
               margin: '0 auto',
               maxWidth: '420px',
               lineHeight: 1.7,
@@ -343,7 +345,7 @@ export function MacroNutrition() {
             style={{
               fontFamily: 'Inter, sans-serif',
               fontSize: '12px',
-              color: 'rgba(245, 240, 232, 0.25)',
+              color: 'var(--crumb-text-muted)',
               letterSpacing: '0.5px',
               margin: 0,
             }}

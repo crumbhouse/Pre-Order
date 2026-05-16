@@ -14,8 +14,8 @@ export function Footer({ onPreOrderClick }: { onPreOrderClick: () => void }) {
   return (
     <footer
       style={{
-        backgroundColor: '#080808',
-        borderTop: '1px solid rgba(200, 169, 126, 0.08)',
+        backgroundColor: 'var(--crumb-bg)',
+        borderTop: '1px solid var(--glass-border)',
         position: 'relative',
         overflow: 'hidden',
       }}
@@ -90,7 +90,7 @@ export function Footer({ onPreOrderClick }: { onPreOrderClick: () => void }) {
                     fontFamily: 'Playfair Display, serif',
                     fontWeight: 700,
                     fontSize: '18px',
-                    color: '#f5f0e8',
+                    color: 'var(--crumb-text)',
                     letterSpacing: '1px',
                   }}
                 >
@@ -116,7 +116,7 @@ export function Footer({ onPreOrderClick }: { onPreOrderClick: () => void }) {
                 fontFamily: 'Inter, sans-serif',
                 fontSize: '14px',
                 fontWeight: 300,
-                color: 'rgba(245, 240, 232, 0.35)',
+                color: 'var(--crumb-text-muted)',
                 lineHeight: 1.75,
                 margin: '0 0 28px',
               }}
@@ -141,12 +141,12 @@ export function Footer({ onPreOrderClick }: { onPreOrderClick: () => void }) {
                     width: '36px',
                     height: '36px',
                     borderRadius: '8px',
-                    border: '1px solid rgba(200, 169, 126, 0.1)',
-                    background: 'rgba(200, 169, 126, 0.04)',
+                    border: '1px solid var(--glass-border)',
+                    background: 'var(--glass-bg)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    color: 'rgba(245, 240, 232, 0.3)',
+                    color: 'var(--crumb-text-muted)',
                     textDecoration: 'none',
                     fontSize: '13px',
                     fontFamily: 'Inter, sans-serif',
@@ -159,9 +159,9 @@ export function Footer({ onPreOrderClick }: { onPreOrderClick: () => void }) {
                     e.currentTarget.style.background = 'rgba(200, 169, 126, 0.08)';
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.borderColor = 'rgba(200, 169, 126, 0.1)';
-                    e.currentTarget.style.color = 'rgba(245, 240, 232, 0.3)';
-                    e.currentTarget.style.background = 'rgba(200, 169, 126, 0.04)';
+                    e.currentTarget.style.borderColor = 'var(--glass-border)';
+                    e.currentTarget.style.color = 'var(--crumb-text-muted)';
+                    e.currentTarget.style.background = 'var(--glass-bg)';
                   }}
                 >
                   {social.icon}
@@ -179,7 +179,7 @@ export function Footer({ onPreOrderClick }: { onPreOrderClick: () => void }) {
                 fontWeight: 700,
                 letterSpacing: '3px',
                 textTransform: 'uppercase',
-                color: 'rgba(245, 240, 232, 0.3)',
+                color: 'var(--crumb-text-muted)',
                 marginBottom: '20px',
               }}
             >
@@ -194,14 +194,14 @@ export function Footer({ onPreOrderClick }: { onPreOrderClick: () => void }) {
                   fontFamily: 'Inter, sans-serif',
                   fontSize: '14px',
                   fontWeight: 400,
-                  color: 'rgba(245, 240, 232, 0.45)',
+                  color: 'var(--crumb-text-muted)',
                   textDecoration: 'none',
                   marginBottom: '12px',
                   transition: 'color 0.2s ease',
                   letterSpacing: '0.3px',
                 }}
                 onMouseEnter={(e) => { e.currentTarget.style.color = '#c8a97e'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(245, 240, 232, 0.45)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--crumb-text-muted)'; }}
               >
                 {link}
               </a>
@@ -217,7 +217,7 @@ export function Footer({ onPreOrderClick }: { onPreOrderClick: () => void }) {
                 fontWeight: 700,
                 letterSpacing: '3px',
                 textTransform: 'uppercase',
-                color: 'rgba(245, 240, 232, 0.3)',
+                color: 'var(--crumb-text-muted)',
                 marginBottom: '20px',
               }}
             >
@@ -232,14 +232,14 @@ export function Footer({ onPreOrderClick }: { onPreOrderClick: () => void }) {
                   fontFamily: 'Inter, sans-serif',
                   fontSize: '14px',
                   fontWeight: 400,
-                  color: 'rgba(245, 240, 232, 0.45)',
+                  color: 'var(--crumb-text-muted)',
                   textDecoration: 'none',
                   marginBottom: '12px',
                   transition: 'color 0.2s ease',
                   letterSpacing: '0.3px',
                 }}
                 onMouseEnter={(e) => { e.currentTarget.style.color = '#c8a97e'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(245, 240, 232, 0.45)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--crumb-text-muted)'; }}
               >
                 {link}
               </a>
@@ -255,7 +255,7 @@ export function Footer({ onPreOrderClick }: { onPreOrderClick: () => void }) {
                 fontWeight: 700,
                 letterSpacing: '3px',
                 textTransform: 'uppercase',
-                color: 'rgba(245, 240, 232, 0.3)',
+                color: 'var(--crumb-text-muted)',
                 marginBottom: '20px',
               }}
             >
@@ -266,7 +266,7 @@ export function Footer({ onPreOrderClick }: { onPreOrderClick: () => void }) {
                 fontFamily: 'Inter, sans-serif',
                 fontSize: '13px',
                 fontWeight: 300,
-                color: 'rgba(245, 240, 232, 0.35)',
+                color: 'var(--crumb-text-muted)',
                 lineHeight: 1.7,
                 margin: '0 0 16px',
               }}
@@ -278,7 +278,7 @@ export function Footer({ onPreOrderClick }: { onPreOrderClick: () => void }) {
                 style={{
                   fontFamily: 'Inter, sans-serif',
                   fontSize: '13px',
-                  color: '#c8a97e',
+                  color: 'var(--crumb-accent)',
                   padding: '12px 16px',
                   borderRadius: '8px',
                   border: '1px solid rgba(200, 169, 126, 0.2)',
@@ -298,9 +298,9 @@ export function Footer({ onPreOrderClick }: { onPreOrderClick: () => void }) {
                     width: '100%',
                     padding: '12px 14px',
                     borderRadius: '8px',
-                    border: '1px solid rgba(200, 169, 126, 0.12)',
-                    background: 'rgba(18, 14, 10, 0.8)',
-                    color: '#f5f0e8',
+                    border: '1px solid var(--glass-border)',
+                    background: 'rgba(var(--crumb-bg-rgb), 0.8)',
+                    color: 'var(--crumb-text)',
                     fontFamily: 'Inter, sans-serif',
                     fontSize: '13px',
                     outline: 'none',
@@ -346,7 +346,7 @@ export function Footer({ onPreOrderClick }: { onPreOrderClick: () => void }) {
                 style={{
                   fontFamily: 'Inter, sans-serif',
                   fontSize: '13px',
-                  color: 'rgba(245, 240, 232, 0.35)',
+                  color: 'var(--crumb-text-muted)',
                   textDecoration: 'none',
                   display: 'flex',
                   alignItems: 'center',
@@ -354,7 +354,7 @@ export function Footer({ onPreOrderClick }: { onPreOrderClick: () => void }) {
                   transition: 'color 0.2s ease',
                 }}
                 onMouseEnter={(e) => { e.currentTarget.style.color = '#c8a97e'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(245, 240, 232, 0.35)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--crumb-text-muted)'; }}
               >
                 📧 hello@crumbhouse.com
               </a>
@@ -385,7 +385,7 @@ export function Footer({ onPreOrderClick }: { onPreOrderClick: () => void }) {
             style={{
               fontFamily: 'Inter, sans-serif',
               fontSize: '12px',
-              color: 'rgba(245, 240, 232, 0.2)',
+              color: 'var(--crumb-text-muted)',
               letterSpacing: '0.3px',
             }}
           >
@@ -399,13 +399,13 @@ export function Footer({ onPreOrderClick }: { onPreOrderClick: () => void }) {
                 style={{
                   fontFamily: 'Inter, sans-serif',
                   fontSize: '12px',
-                  color: 'rgba(245, 240, 232, 0.2)',
+                  color: 'var(--crumb-text-muted)',
                   textDecoration: 'none',
                   transition: 'color 0.2s ease',
                   letterSpacing: '0.3px',
                 }}
-                onMouseEnter={(e) => { e.currentTarget.style.color = 'rgba(245, 240, 232, 0.5)'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.color = 'rgba(245, 240, 232, 0.2)'; }}
+                onMouseEnter={(e) => { e.currentTarget.style.color = 'rgba(var(--crumb-text-rgb), 0.5)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--crumb-text-muted)'; }}
               >
                 {link}
               </a>

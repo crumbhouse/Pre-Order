@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
+import { useTheme } from 'next-themes';
+import { Sun, Moon } from 'lucide-react';
 
 interface NavbarProps {
   onPreOrderClick: () => void;
@@ -8,6 +10,12 @@ export function Navbar({ onPreOrderClick }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
+  const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -36,9 +44,9 @@ export function Navbar({ onPreOrderClick }: NavbarProps) {
           zIndex: 100,
           padding: scrolled ? '14px 32px' : '22px 32px',
           transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
-          backgroundColor: scrolled ? 'rgba(10, 10, 10, 0.85)' : 'transparent',
+          backgroundColor: scrolled ? 'var(--nav-bg)' : 'transparent',
           backdropFilter: scrolled ? 'blur(20px) saturate(150%)' : 'none',
-          borderBottom: scrolled ? '1px solid rgba(200, 169, 126, 0.1)' : '1px solid transparent',
+          borderBottom: scrolled ? '1px solid var(--glass-border)' : '1px solid transparent',
         }}
       >
         <div
@@ -92,7 +100,7 @@ export function Navbar({ onPreOrderClick }: NavbarProps) {
                   fontFamily: 'Playfair Display, serif',
                   fontWeight: 700,
                   fontSize: '18px',
-                  color: '#f5f0e8',
+                  color: 'var(--crumb-text)',
                   letterSpacing: '1px',
                 }}
               >
@@ -131,7 +139,7 @@ export function Navbar({ onPreOrderClick }: NavbarProps) {
                   fontSize: '13px',
                   fontWeight: 500,
                   letterSpacing: '1.5px',
-                  color: 'rgba(245, 240, 232, 0.65)',
+                  color: 'var(--crumb-text-muted)',
                   textDecoration: 'none',
                   textTransform: 'uppercase',
                   transition: 'color 0.25s ease',
@@ -141,7 +149,7 @@ export function Navbar({ onPreOrderClick }: NavbarProps) {
                   (e.currentTarget as HTMLElement).style.color = '#c8a97e';
                 }}
                 onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.color = 'rgba(245, 240, 232, 0.65)';
+                  (e.currentTarget as HTMLElement).style.color = 'var(--crumb-text-muted)';
                 }}
               >
                 {link.label}
@@ -168,7 +176,7 @@ export function Navbar({ onPreOrderClick }: NavbarProps) {
                 const el = e.currentTarget;
                 el.style.background = 'rgba(200, 169, 126, 0.1)';
                 el.style.borderColor = '#c8a97e';
-                el.style.color = '#f5f0e8';
+                el.style.color = 'var(--button-hover)';
               }}
               onMouseLeave={(e) => {
                 const el = e.currentTarget;
@@ -179,6 +187,36 @@ export function Navbar({ onPreOrderClick }: NavbarProps) {
             >
               Pre-Order
             </button>
+            
+            {/* Theme Toggle */}
+            {mounted && (
+              <button
+                onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  cursor: 'pointer',
+                  color: 'var(--crumb-text-muted)',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  padding: '8px',
+                  borderRadius: '50%',
+                  transition: 'all 0.3s ease',
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.color = '#c8a97e';
+                  e.currentTarget.style.background = 'var(--glass-bg)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.color = 'var(--crumb-text-muted)';
+                  e.currentTarget.style.background = 'transparent';
+                }}
+                aria-label="Toggle theme"
+              >
+                {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+              </button>
+            )}
           </div>
 
           {/* Mobile menu button */}
@@ -221,7 +259,7 @@ export function Navbar({ onPreOrderClick }: NavbarProps) {
             right: 0,
             bottom: 0,
             zIndex: 99,
-            backgroundColor: 'rgba(10, 10, 10, 0.97)',
+            backgroundColor: 'var(--nav-bg)',
             backdropFilter: 'blur(20px)',
             display: 'flex',
             flexDirection: 'column',
@@ -253,7 +291,7 @@ export function Navbar({ onPreOrderClick }: NavbarProps) {
               style={{
                 fontFamily: 'Playfair Display, serif',
                 fontSize: '32px',
-                color: '#f5f0e8',
+                color: 'var(--crumb-text)',
                 textDecoration: 'none',
                 fontWeight: 400,
               }}

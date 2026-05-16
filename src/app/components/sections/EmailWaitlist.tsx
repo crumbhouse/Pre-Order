@@ -52,22 +52,12 @@ export function EmailWaitlist() {
       ref={sectionRef}
       style={{
         padding: 'clamp(80px, 10vw, 140px) 32px',
-        backgroundColor: '#0a0a0a',
+        backgroundColor: 'var(--crumb-bg)',
         position: 'relative',
         overflow: 'hidden',
       }}
     >
-      {/* Background */}
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          background: `
-            radial-gradient(ellipse at 50% 50%, rgba(200, 169, 126, 0.06) 0%, transparent 65%)
-          `,
-          pointerEvents: 'none',
-        }}
-      />
+
 
       {/* Decorative lines */}
       <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'hidden' }}>
@@ -129,7 +119,7 @@ export function EmailWaitlist() {
               fontFamily: 'Playfair Display, serif',
               fontSize: 'clamp(36px, 5vw, 58px)',
               fontWeight: 700,
-              color: '#f5f0e8',
+              color: 'var(--crumb-text)',
               margin: '0 0 20px',
               lineHeight: 1.1,
             }}
@@ -156,7 +146,7 @@ export function EmailWaitlist() {
               fontFamily: 'Inter, sans-serif',
               fontSize: '16px',
               fontWeight: 300,
-              color: 'rgba(245, 240, 232, 0.5)',
+              color: 'var(--crumb-text-muted)',
               lineHeight: 1.75,
               margin: '0 0 48px',
             }}
@@ -193,7 +183,7 @@ export function EmailWaitlist() {
                   style={{
                     fontFamily: 'Inter, sans-serif',
                     fontSize: '12px',
-                    color: 'rgba(245, 240, 232, 0.4)',
+                    color: 'var(--crumb-text-muted)',
                     letterSpacing: '0.3px',
                   }}
                 >
@@ -220,7 +210,7 @@ export function EmailWaitlist() {
                   fontFamily: 'Playfair Display, serif',
                   fontSize: '24px',
                   fontWeight: 700,
-                  color: '#f5f0e8',
+                  color: 'var(--crumb-text)',
                   marginBottom: '8px',
                 }}
               >
@@ -230,7 +220,7 @@ export function EmailWaitlist() {
                 style={{
                   fontFamily: 'Inter, sans-serif',
                   fontSize: '14px',
-                  color: 'rgba(245, 240, 232, 0.45)',
+                  color: 'var(--crumb-text-muted)',
                   lineHeight: 1.6,
                 }}
               >
@@ -263,9 +253,9 @@ export function EmailWaitlist() {
                       width: '100%',
                       padding: '16px 20px',
                       borderRadius: '8px',
-                      border: `1px solid ${error ? 'rgba(212, 112, 96, 0.4)' : 'rgba(200, 169, 126, 0.15)'}`,
-                      background: 'rgba(18, 14, 10, 0.8)',
-                      color: '#f5f0e8',
+                      border: `1px solid ${error ? 'rgba(212, 112, 96, 0.4)' : 'var(--glass-border)'}`,
+                      background: 'rgba(var(--crumb-bg-rgb), 0.8)',
+                      color: 'var(--crumb-text)',
                       fontFamily: 'Inter, sans-serif',
                       fontSize: '14px',
                       fontWeight: 300,
@@ -340,7 +330,7 @@ export function EmailWaitlist() {
                 style={{
                   fontFamily: 'Inter, sans-serif',
                   fontSize: '11px',
-                  color: 'rgba(245, 240, 232, 0.2)',
+                  color: 'var(--crumb-text-muted)',
                   marginTop: '16px',
                   letterSpacing: '0.3px',
                 }}

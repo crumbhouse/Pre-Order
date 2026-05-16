@@ -1,20 +1,50 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { TESTIMONIALS } from '../../lib/constants';
 
 function TestimonialCard({ testimonial }: { testimonial: (typeof TESTIMONIALS)[0] }) {
+  const [isHovered, setIsHovered] = useState(false);
+  const handleMouseEnter = () => setIsHovered(true);
+  const handleMouseLeave = () => setIsHovered(false);
+
   return (
     <div
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
       style={{
         flexShrink: 0,
         width: 'clamp(300px, 30vw, 360px)',
-        padding: '32px',
-        borderRadius: '16px',
-        border: '1px solid rgba(200, 169, 126, 0.1)',
-        background: 'rgba(16, 12, 8, 0.8)',
-        backdropFilter: 'blur(20px)',
         position: 'relative',
+        transition: 'transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+        transform: 'translateY(0)',
       }}
     >
+      {/* Shadow layer */}
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          borderRadius: '16px',
+          boxShadow: isHovered ? 'var(--card-shadow-active)' : 'var(--card-shadow)',
+          transition: 'box-shadow 0.4s ease',
+          pointerEvents: 'none',
+          zIndex: 0,
+        }}
+      />
+
+      {/* Main content */}
+      <div
+        style={{
+          position: 'relative',
+          padding: '32px',
+          borderRadius: '16px',
+          border: `1px solid ${isHovered ? 'var(--crumb-accent)' : 'var(--glass-border)'}`,
+          background: isHovered ? 'rgba(var(--crumb-bg-rgb), 0.95)' : 'rgba(var(--crumb-bg-rgb), 0.8)',
+          backdropFilter: 'blur(20px)',
+          WebkitBackdropFilter: 'blur(20px)',
+          transition: 'all 0.4s ease',
+          zIndex: 1,
+        }}
+      >
       {/* Quote mark */}
       <div
         style={{
@@ -23,7 +53,7 @@ function TestimonialCard({ testimonial }: { testimonial: (typeof TESTIMONIALS)[0
           right: '24px',
           fontFamily: 'Playfair Display, serif',
           fontSize: '72px',
-          color: 'rgba(200, 169, 126, 0.1)',
+          color: 'var(--glass-border)',
           lineHeight: 1,
           userSelect: 'none',
         }}
@@ -34,7 +64,7 @@ function TestimonialCard({ testimonial }: { testimonial: (typeof TESTIMONIALS)[0
       {/* Stars */}
       <div style={{ display: 'flex', gap: '3px', marginBottom: '16px' }}>
         {Array.from({ length: testimonial.rating }).map((_, i) => (
-          <span key={i} style={{ color: '#c8a97e', fontSize: '12px' }}>★</span>
+          <span key={i} style={{ color: 'var(--crumb-accent)', fontSize: '12px' }}>★</span>
         ))}
       </div>
 
@@ -45,7 +75,7 @@ function TestimonialCard({ testimonial }: { testimonial: (typeof TESTIMONIALS)[0
           fontSize: '18px',
           fontWeight: 400,
           lineHeight: 1.65,
-          color: 'rgba(245, 240, 232, 0.85)',
+          color: 'var(--crumb-text)',
           margin: '0 0 24px',
           fontStyle: 'italic',
         }}
@@ -81,7 +111,7 @@ function TestimonialCard({ testimonial }: { testimonial: (typeof TESTIMONIALS)[0
               fontFamily: 'Inter, sans-serif',
               fontSize: '13px',
               fontWeight: 600,
-              color: '#f5f0e8',
+              color: 'var(--crumb-text)',
               marginBottom: '2px',
             }}
           >
@@ -105,12 +135,13 @@ function TestimonialCard({ testimonial }: { testimonial: (typeof TESTIMONIALS)[0
             marginLeft: 'auto',
             fontFamily: 'Inter, sans-serif',
             fontSize: '10px',
-            color: 'rgba(200, 169, 126, 0.35)',
+            color: 'var(--crumb-muted)',
             letterSpacing: '0.3px',
           }}
         >
           {testimonial.handle}
         </div>
+      </div>
       </div>
     </div>
   );
@@ -131,6 +162,9 @@ function MarqueeRow({
         maskImage: 'linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)',
         WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)',
         marginBottom: '20px',
+        paddingTop: '20px',
+        paddingBottom: '40px',
+        marginTop: '-20px',
       }}
     >
       <div
@@ -183,24 +217,12 @@ export function SocialProof() {
       ref={sectionRef}
       style={{
         padding: 'clamp(80px, 10vw, 140px) 0',
-        backgroundColor: '#0a0a0a',
+        backgroundColor: 'var(--crumb-bg)',
         position: 'relative',
         overflow: 'hidden',
       }}
     >
-      {/* Background glow */}
-      <div
-        style={{
-          position: 'absolute',
-          top: '50%',
-          left: '50%',
-          transform: 'translate(-50%, -50%)',
-          width: '600px',
-          height: '400px',
-          background: 'radial-gradient(ellipse, rgba(200, 169, 126, 0.04) 0%, transparent 70%)',
-          pointerEvents: 'none',
-        }}
-      />
+
 
       {/* Header */}
       <div
@@ -230,7 +252,7 @@ export function SocialProof() {
             fontFamily: 'Playfair Display, serif',
             fontSize: 'clamp(36px, 5vw, 60px)',
             fontWeight: 700,
-            color: '#f5f0e8',
+            color: 'var(--crumb-text)',
             margin: '0 0 20px',
             lineHeight: 1.1,
           }}
@@ -254,7 +276,7 @@ export function SocialProof() {
             fontFamily: 'Inter, sans-serif',
             fontSize: '16px',
             fontWeight: 300,
-            color: 'rgba(245, 240, 232, 0.5)',
+            color: 'var(--crumb-text-muted)',
             margin: '0 auto',
             maxWidth: '440px',
             lineHeight: 1.7,
@@ -277,10 +299,10 @@ export function SocialProof() {
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
           gap: '1px',
-          background: 'rgba(200, 169, 126, 0.08)',
+          background: 'var(--glass-bg)',
           borderRadius: '16px',
           overflow: 'hidden',
-          border: '1px solid rgba(200, 169, 126, 0.1)',
+          border: '1px solid var(--glass-border)',
         }}
       >
         {[
@@ -294,7 +316,7 @@ export function SocialProof() {
             style={{
               padding: '32px 24px',
               textAlign: 'center',
-              background: 'rgba(16, 12, 8, 0.6)',
+              background: 'rgba(var(--crumb-bg-rgb), 0.6)',
             }}
           >
             <div
@@ -316,7 +338,7 @@ export function SocialProof() {
                 fontWeight: 500,
                 letterSpacing: '2px',
                 textTransform: 'uppercase',
-                color: 'rgba(245, 240, 232, 0.35)',
+                color: 'var(--crumb-text-muted)',
               }}
             >
               {stat.label}

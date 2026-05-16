@@ -1,152 +1,118 @@
-import { useRef, useMemo } from 'react';
-import { useFrame } from '@react-three/fiber';
-import * as THREE from 'three';
+import { useRef } from "react";
+import { useFrame } from "@react-three/fiber";
+import * as THREE from "three";
 
-interface ChipPosition {
-  x: number;
-  y: number;
-  z: number;
-}
-
-interface CookieMeshProps {
+interface Props {
   position?: [number, number, number];
   scale?: number;
-  rotationSpeed?: number;
-  floatSpeed?: number;
-  floatAmplitude?: number;
-  color?: string;
-  chipColor?: string;
   rotationOffset?: number;
 }
 
 export function CookieMesh({
   position = [0, 0, 0],
   scale = 1,
-  rotationSpeed = 0.003,
-  floatSpeed = 0.8,
-  floatAmplitude = 0.15,
-  color = '#8B5734',
-  chipColor = '#1C0A02',
   rotationOffset = 0,
-}: CookieMeshProps) {
-  const groupRef = useRef<THREE.Group>(null!);
-  const initialY = position[1];
+}: Props) {
+  const group = useRef<THREE.Group>(null!);
 
-  const chipPositions = useMemo<ChipPosition[]>(() => {
-    const positions: ChipPosition[] = [];
-    const count = 8;
-    for (let i = 0; i < count; i++) {
-      const angle = (i / count) * Math.PI * 2 + 0.3;
-      const radius = 0.4 + Math.random() * 0.65;
-      positions.push({
-        x: Math.cos(angle) * radius,
-        y: 0.1,
-        z: Math.sin(angle) * radius,
-      });
-    }
-    // Center chip
-    positions.push({ x: 0.1, y: 0.1, z: -0.1 });
-    positions.push({ x: -0.2, y: 0.1, z: 0.2 });
-    return positions;
-  }, []);
+  useFrame((state, delta) => {
+    if (!group.current) return;
+    const t = state.clock.elapsedTime + rotationOffset;
 
-  useFrame(({ clock }) => {
-    if (!groupRef.current) return;
-    const t = clock.elapsedTime + rotationOffset;
-    groupRef.current.rotation.y += rotationSpeed;
-    groupRef.current.position.y = initialY + Math.sin(t * floatSpeed) * floatAmplitude;
+    // Stand the cookie vertically and add a small cinematic tilt
+    group.current.rotation.x = Math.PI / 2 - 0.22; // near-vertical, slightly tilted
+
+    // Very slow subtle rotation around its vertical axis (using delta for smoothness)
+    group.current.rotation.y += delta * 0.08;
+
+    // Gentle slow float (slower period, slightly larger amplitude)
+    group.current.position.y = position[1] + Math.sin(t * 0.5) * 0.08;
+
+    // Tiny natural drift for depth (non-distracting)
+    group.current.position.x = position[0] + Math.sin(t * 0.12 + rotationOffset) * 0.02;
+    group.current.position.z = position[2] + Math.cos(t * 0.1 + rotationOffset) * 0.01;
   });
 
+  const chips: [number, number, number][] = [
+    [-0.38, 0.165, 0.22],
+    [-0.15, 0.165, -0.42],
+    [0.32,  0.165, 0.28],
+    [0.44,  0.165, -0.08],
+    [0.0,   0.165, 0.48],
+    [-0.52, 0.165, 0.02],
+    [0.18,  0.165, -0.2],
+    [-0.25, 0.165, 0.38],
+  ];
+
   return (
-    <group ref={groupRef} position={position} scale={scale}>
-      {/* Main cookie body */}
+    <group ref={group} position={position} scale={scale}>
+      {/* Cookie body */}
       <mesh castShadow receiveShadow>
-        <cylinderGeometry args={[1.4, 1.3, 0.2, 32, 2]} />
-        <meshStandardMaterial
-          color={color}
-          roughness={0.88}
-          metalness={0.02}
-        />
-      </mesh>
-
-      {/* Top surface - slightly lighter */}
-      <mesh position={[0, 0.11, 0]}>
-        <cylinderGeometry args={[1.35, 1.35, 0.02, 32]} />
-        <meshStandardMaterial
-          color={lightenColor(color, 1.15)}
+        <cylinderGeometry args={[1, 1.05, 0.3, 64]} />
+        <meshPhysicalMaterial
+          color="#3b2313" /* Rich dark chocolate / protein base */
           roughness={0.92}
-          metalness={0}
+          metalness={0.0}
+          clearcoat={0.05}
+          clearcoatRoughness={0.8}
+          sheen={0.2}
+          sheenColor="#6b4023"
         />
       </mesh>
 
-      {/* Subtle cracks/texture lines */}
-      {[0, 60, 120].map((angle, i) => (
-        <mesh
-          key={i}
-          position={[Math.cos((angle * Math.PI) / 180) * 0.5, 0.13, Math.sin((angle * Math.PI) / 180) * 0.5]}
-          rotation={[Math.PI / 2, 0, (angle * Math.PI) / 180]}
-        >
-          <boxGeometry args={[0.6, 0.02, 0.01]} />
-          <meshStandardMaterial color={chipColor} roughness={1} opacity={0.5} transparent />
-        </mesh>
-      ))}
-
-      {/* Chocolate chips */}
-      {chipPositions.map((pos, i) => (
-        <mesh key={i} position={[pos.x, pos.y, pos.z]} castShadow>
-          <sphereGeometry args={[0.13, 8, 8]} />
-          <meshStandardMaterial
-            color={chipColor}
-            roughness={0.3}
-            metalness={0.1}
-          />
-        </mesh>
-      ))}
-
-      {/* Edge highlight */}
-      <mesh>
-        <torusGeometry args={[1.35, 0.055, 8, 48]} />
-        <meshStandardMaterial
-          color={lightenColor(color, 0.75)}
-          roughness={0.9}
-          metalness={0}
+      {/* Top surface — slightly lighter golden-brown for baked texture */}
+      <mesh position={[0, 0.155, 0]} castShadow>
+        <cylinderGeometry args={[0.98, 0.98, 0.02, 64]} />
+        <meshPhysicalMaterial
+          color="#4a2c18"
+          roughness={0.98}
+          clearcoat={0.02}
+          sheen={0.15}
+          sheenColor="#7a4b2b"
         />
       </mesh>
+
+      {/* Chips — Mix of dark chocolate and white chocolate/macadamia */}
+      {chips.map((c, i) => {
+        const isWhiteChip = i % 3 === 0;
+        return (
+          <mesh key={i} position={c} castShadow>
+            <sphereGeometry args={[isWhiteChip ? 0.08 : 0.09, 16, 16]} />
+            <meshPhysicalMaterial
+              color={isWhiteChip ? "#f3e5ab" : "#1a0a04"} // Vanilla/Macadamia vs Extra Dark Choc
+              roughness={isWhiteChip ? 0.4 : 0.25}
+              metalness={isWhiteChip ? 0.0 : 0.05}
+              clearcoat={isWhiteChip ? 0.2 : 0.7}
+              clearcoatRoughness={0.15}
+            />
+          </mesh>
+        );
+      })}
     </group>
   );
 }
 
-interface FloatingCrumbProps {
+export function FloatingCrumb({
+  position,
+  seed = 0,
+}: {
   position: [number, number, number];
-  size?: number;
-  speed?: number;
-}
+  seed?: number;
+}) {
+  const ref = useRef<THREE.Mesh>(null!);
 
-export function FloatingCrumb({ position, size = 0.08, speed = 1 }: FloatingCrumbProps) {
-  const meshRef = useRef<THREE.Mesh>(null!);
-  const initialY = position[1];
-  const offset = Math.random() * Math.PI * 2;
-
-  useFrame(({ clock }) => {
-    if (!meshRef.current) return;
-    const t = clock.elapsedTime * speed + offset;
-    meshRef.current.position.y = initialY + Math.sin(t * 0.7) * 0.2;
-    meshRef.current.rotation.x += 0.01;
-    meshRef.current.rotation.z += 0.007;
+  useFrame((state) => {
+    if (!ref.current) return;
+    const t = state.clock.elapsedTime + seed * 1.3;
+    ref.current.position.y = position[1] + Math.sin(t * 0.7 + seed) * 0.12;
+    ref.current.rotation.x += 0.008;
+    ref.current.rotation.z += 0.005;
   });
 
   return (
-    <mesh ref={meshRef} position={position}>
-      <boxGeometry args={[size, size * 0.6, size * 0.8]} />
-      <meshStandardMaterial color="#7a4520" roughness={0.9} metalness={0} />
+    <mesh ref={ref} position={position}>
+      <boxGeometry args={[0.04, 0.03, 0.025]} />
+      <meshPhysicalMaterial color="#3b2313" roughness={0.95} />
     </mesh>
   );
-}
-
-function lightenColor(color: string, factor: number): string {
-  const parsedColor = new THREE.Color(color);
-  parsedColor.r = Math.min(1, parsedColor.r * factor);
-  parsedColor.g = Math.min(1, parsedColor.g * factor);
-  parsedColor.b = Math.min(1, parsedColor.b * factor);
-  return `#${parsedColor.getHexString()}`;
 }
