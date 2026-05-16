@@ -1,0 +1,231 @@
+export const BRAND = {
+  name: 'Crumb House',
+  tagline: 'Protein Cookies Reinvented',
+  subtagline: 'Guilt-free indulgence. Performance fuel. Freshly baked.',
+  instagram: '@crumbhouse',
+  twitter: '@crumbhouse',
+  email: 'hello@crumbhouse.com',
+};
+
+export const COLORS = {
+  bg: '#0a0a0a',
+  bgSecondary: '#111111',
+  bgTertiary: '#161616',
+  cream: '#f5f0e8',
+  gold: '#c8a97e',
+  caramel: '#d4956a',
+  chocolate: '#3d1e0e',
+  darkChoc: '#1a0a02',
+  border: 'rgba(200, 169, 126, 0.15)',
+  glow: 'rgba(212, 149, 106, 0.3)',
+};
+
+export const FLAVORS = [
+  {
+    id: 'double-choc',
+    name: 'Double Chocolate',
+    desc: 'Rich dark chocolate ganache meets premium cocoa dough — a chocoholic\'s dream.',
+    protein: '22g',
+    calories: '210',
+    tags: ['Best Seller', 'Most Loved'],
+    color: 'from-[#1a0a02] to-[#3d1e0e]',
+    colorFrom: '#1a0a02',
+    colorTo: '#3d1e0e',
+    accent: '#c8956a',
+    emoji: '🍫',
+  },
+  {
+    id: 'pb',
+    name: 'Peanut Butter',
+    desc: 'Creamy natural peanut butter blended into every bite. Velvety, nutty, addictive.',
+    protein: '24g',
+    calories: '220',
+    tags: ['High Protein', 'Gym Fav'],
+    color: 'from-[#2d1a00] to-[#5c3a1e]',
+    colorFrom: '#2d1a00',
+    colorTo: '#5c3a1e',
+    accent: '#d4a56a',
+    emoji: '🥜',
+  },
+  {
+    id: 'red-velvet',
+    name: 'Red Velvet',
+    desc: 'Classic red velvet soul in a protein-packed bite. Cream cheese swirl. Indulgent.',
+    protein: '20g',
+    calories: '200',
+    tags: ['New Arrival', 'Premium'],
+    color: 'from-[#3d0a0a] to-[#7a1e1e]',
+    colorFrom: '#3d0a0a',
+    colorTo: '#7a1e1e',
+    accent: '#e87070',
+    emoji: '🎂',
+  },
+  {
+    id: 'choco-almond',
+    name: 'Choco Almond',
+    desc: 'Toasted almonds + Belgian chocolate chunks. Crunchy meets chewy. Pure magic.',
+    protein: '21g',
+    calories: '215',
+    tags: ['Crunchy', 'Low Sugar'],
+    color: 'from-[#1a1000] to-[#4a3010]',
+    colorFrom: '#1a1000',
+    colorTo: '#4a3010',
+    accent: '#c8b47e',
+    emoji: '🌰',
+  },
+  {
+    id: 'coffee-crunch',
+    name: 'Coffee Crunch',
+    desc: 'Cold brew espresso infused dough with toffee crumble. Pre-workout approved.',
+    protein: '23g',
+    calories: '205',
+    tags: ['Pre-Workout', 'Energy'],
+    color: 'from-[#0f0a00] to-[#3d2a0e]',
+    colorFrom: '#0f0a00',
+    colorTo: '#3d2a0e',
+    accent: '#b89060',
+    emoji: '☕',
+  },
+];
+
+export const FEATURES = [
+  {
+    icon: '💪',
+    stat: '20g+',
+    title: 'Protein Per Cookie',
+    desc: 'More protein than a Greek yogurt, packed into every single bite.',
+  },
+  {
+    icon: '🚫',
+    stat: '0g',
+    title: 'No Refined Sugar',
+    desc: 'Sweetened only with dates, coconut sugar & natural sources.',
+  },
+  {
+    icon: '🔥',
+    stat: '24h',
+    title: 'Freshly Baked',
+    desc: 'Baked fresh and shipped within 24 hours of your order.',
+  },
+  {
+    icon: '🌿',
+    stat: '100%',
+    title: 'Clean Ingredients',
+    desc: 'Zero artificial additives. Every ingredient earns its place.',
+  },
+  {
+    icon: '🍪',
+    stat: 'Soft',
+    title: 'Gooey Texture',
+    desc: 'The perfect cookie pull. Dense, moist, and unapologetically good.',
+  },
+  {
+    icon: '🏋️',
+    stat: 'Gym',
+    title: 'Lifestyle Friendly',
+    desc: 'Macro-tracked, athlete-approved. Fits every diet plan.',
+  },
+];
+
+export const INGREDIENTS = [
+  {
+    name: 'Rolled Oats',
+    benefit: 'Complex carbs for sustained energy',
+    desc: 'Whole grain rolled oats form the perfect fiber-rich base — slow-digesting fuel that keeps you full and focused.',
+    icon: '🌾',
+    color: '#c8a97e',
+  },
+  {
+    name: 'Whey Protein',
+    benefit: '20g+ protein per cookie',
+    desc: 'Premium cold-processed whey protein isolate — the cleanest source of muscle-building amino acids available.',
+    icon: '⚗️',
+    color: '#d4956a',
+  },
+  {
+    name: 'Dark Chocolate',
+    benefit: 'Antioxidant-rich indulgence',
+    desc: '72% single-origin dark chocolate chips. Rich in polyphenols, low in sugar, irresistibly good.',
+    icon: '🍫',
+    color: '#8B5E3C',
+  },
+  {
+    name: 'Almond Flour',
+    benefit: 'Gluten-free & nutrient dense',
+    desc: 'Blanched almond flour adds a delicate crumb, healthy fats, and a buttery finish without the gluten.',
+    icon: '🌰',
+    color: '#C4864A',
+  },
+  {
+    name: 'Peanut Butter',
+    benefit: 'Natural fats & flavor depth',
+    desc: 'Stone-ground natural peanut butter — the creamy, rich backbone that makes every bite deeply satisfying.',
+    icon: '🥜',
+    color: '#b8835a',
+  },
+];
+
+export const MACROS = [
+  { label: 'Protein', value: 22, unit: 'g', max: 30, color: '#c8a97e', desc: 'Per Cookie' },
+  { label: 'Calories', value: 210, unit: 'kcal', max: 400, color: '#d4956a', desc: 'Per Cookie' },
+  { label: 'Fiber', value: 5, unit: 'g', max: 10, color: '#8B9E7C', desc: 'Per Cookie' },
+  { label: 'Sugar', value: 6, unit: 'g', max: 30, color: '#9E8B7C', desc: 'Per Cookie' },
+];
+
+export const TESTIMONIALS = [
+  {
+    name: 'Marcus A.',
+    handle: '@marcus_lifts',
+    role: 'IFBB Pro Athlete',
+    text: 'Finally a protein cookie that doesn\'t taste like cardboard. Crumb House changed my prep diet forever.',
+    rating: 5,
+    avatar: 'MA',
+  },
+  {
+    name: 'Priya S.',
+    handle: '@priyafitlife',
+    role: 'Fitness Influencer · 280K',
+    text: 'I\'ve tried every healthy cookie on the market. Nothing comes close to the texture and flavor of Crumb House.',
+    rating: 5,
+    avatar: 'PS',
+  },
+  {
+    name: 'Jake T.',
+    handle: '@jaketrains',
+    role: 'CrossFit Level 2 Coach',
+    text: 'My entire box is obsessed. We bulk order these every week. The Double Chocolate is absolutely elite.',
+    rating: 5,
+    avatar: 'JT',
+  },
+  {
+    name: 'Aisha M.',
+    handle: '@aisharunsfar',
+    role: 'Marathon Runner',
+    text: 'Perfect pre-run fuel. 22g protein, complex carbs, and it tastes like dessert. What more could you want?',
+    rating: 5,
+    avatar: 'AM',
+  },
+  {
+    name: 'Ryan K.',
+    handle: '@rykfit',
+    role: 'Health & Wellness Creator',
+    text: 'Obsessed with the Peanut Butter flavor. It\'s so dense and satisfying. My go-to post-workout snack.',
+    rating: 5,
+    avatar: 'RK',
+  },
+  {
+    name: 'Sofia L.',
+    handle: '@sofiaeats',
+    role: 'Nutritionist & Chef',
+    text: 'As a nutritionist, I\'m picky. Crumb House nails the balance — clean ingredients, real nutrition, zero compromise on taste.',
+    rating: 5,
+    avatar: 'SL',
+  },
+];
+
+export const PREORDER_BATCH = {
+  total: 200,
+  claimed: 143,
+  price: 12.99,
+  boxOf: 6,
+};
