@@ -132,6 +132,9 @@ export default function App() {
 
         {/* Why Crumb House */}
         <WhyCrumbHouse />
+        
+        {/* Flavor Showcase */}
+        <FlavorShowcase />
 
         {/* Ingredient Story */}
         <IngredientStory />
@@ -139,8 +142,6 @@ export default function App() {
         {/* Macro Nutrition */}
         <MacroNutrition />
 
-        {/* Flavor Showcase */}
-        <FlavorShowcase />
 
         {/* Social Proof */}
         <SocialProof />

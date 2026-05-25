@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useRef } from 'react';
 import { useMouseParallax } from '../../hooks/useMouseParallax';
+import CookieBanner from "../../../assets/CookieBanner1.png"
 
 const CookieScene = lazy(() =>
   import('../3d/CookieScene').then((module) => ({ default: module.CookieScene }))
@@ -96,12 +97,16 @@ export function HeroSection({ onPreOrderClick }: HeroSectionProps) {
       <div
         style={{
           position: 'absolute',
-          top: 0,
+          top: '50%',
           right: 0,
           width: '65%',
           height: '100%',
           zIndex: 1,
           pointerEvents: 'none',
+          transform: 'translateY(-42%)',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
         }}
       >
         <Suspense
@@ -116,7 +121,19 @@ export function HeroSection({ onPreOrderClick }: HeroSectionProps) {
             />
           }
         >
-          <CookieScene mouseX={mouse.normalizedX} mouseY={mouse.normalizedY} />
+          {/* <CookieScene mouseX={mouse.normalizedX} mouseY={mouse.normalizedY} /> */}
+          <img
+            src={CookieBanner}
+            alt="Crumb House protein cookies"
+            style={{
+              width: 'min(108%, 920px)',
+              height: 'auto',
+              objectFit: 'contain',
+              objectPosition: 'center',
+              display: 'block',
+              filter: 'drop-shadow(0 30px 70px rgba(0, 0, 0, 0.18))',
+            }}
+          />
         </Suspense>
       </div>
 

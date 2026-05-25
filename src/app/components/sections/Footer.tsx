@@ -1,8 +1,19 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useTheme } from 'next-themes';
+import Logo from '../../../assets/Logo.png';
+import LogoDark from '../../../assets/Logo_Dark.png';
 
 export function Footer({ onPreOrderClick }: { onPreOrderClick: () => void }) {
   const [email, setEmail] = useState('');
   const [subDone, setSubDone] = useState(false);
+  const { theme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const activeLogo = mounted && theme === 'dark' ? LogoDark : Logo;
 
   const handleSubscribe = (e: React.FormEvent) => {
     e.preventDefault();
@@ -55,34 +66,28 @@ export function Footer({ onPreOrderClick }: { onPreOrderClick: () => void }) {
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px' }}>
               <div
                 style={{
-                  width: '36px',
-                  height: '36px',
-                  borderRadius: '50%',
-                  background: 'radial-gradient(circle at 35% 35%, #c4864a, #7a4520)',
-                  boxShadow: '0 0 15px rgba(196, 134, 74, 0.3)',
+                  width: '68px',
+                  height: '52px',
                   position: 'relative',
                   overflow: 'hidden',
                   flexShrink: 0,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
                 }}
               >
-                {[
-                  { top: '25%', left: '28%' },
-                  { top: '55%', left: '55%' },
-                  { top: '42%', left: '18%' },
-                ].map((p, i) => (
-                  <div
-                    key={i}
-                    style={{
-                      position: 'absolute',
-                      width: '5px',
-                      height: '4px',
-                      borderRadius: '50%',
-                      background: '#1a0a02',
-                      top: p.top,
-                      left: p.left,
-                    }}
-                  />
-                ))}
+                <img
+                  src={activeLogo}
+                  alt="Crumb House logo"
+                  style={{
+                    width: '165%',
+                    height: 'auto',
+                    maxWidth: 'none',
+                    display: 'block',
+                    transform: 'translateY(-2%) scale(1.08)',
+                    transformOrigin: 'center center',
+                  }}
+                />
               </div>
               <div>
                 <span

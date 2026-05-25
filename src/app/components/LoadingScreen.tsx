@@ -1,4 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useTheme } from 'next-themes';
+import Logo from '../../assets/Logo.png';
+import LogoDark from '../../assets/Logo_Dark.png';
 
 interface LoadingScreenProps {
   onComplete: () => void;
@@ -8,6 +11,12 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
+  const { theme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     let progress = 0;
@@ -57,6 +66,8 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
     };
   }, [onComplete]);
 
+  const activeLogo = mounted && theme === 'dark' ? LogoDark : Logo;
+
   return (
     <div
       ref={containerRef}
@@ -73,7 +84,7 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
       }}
     >
       {/* Logo */}
-      <div style={{ marginBottom: '48px', textAlign: 'center' }}>
+      <div style={{ marginBottom: '32px', textAlign: 'center' }}>
         <div
           style={{
             fontSize: '11px',
@@ -81,71 +92,40 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
             color: '#c8a97e',
             fontFamily: 'Inter, sans-serif',
             fontWeight: 600,
-            marginBottom: '12px',
+            marginBottom: '18px',
             opacity: 0.7,
           }}
         >
           WELCOME TO
         </div>
-        <div
-          style={{
-            fontSize: '42px',
-            fontFamily: 'Playfair Display, serif',
-            color: 'var(--crumb-text)',
-            fontWeight: 700,
-            letterSpacing: '3px',
-          }}
-        >
-          CRUMB
-        </div>
-        <div
-          style={{
-            fontSize: '42px',
-            fontFamily: 'Playfair Display, serif',
-            color: '#c8a97e',
-            fontWeight: 400,
-            fontStyle: 'italic',
-            letterSpacing: '3px',
-          }}
-        >
-          HOUSE
-        </div>
       </div>
 
-      {/* Animated cookie icon */}
+      {/* Brand logo */}
       <div
         style={{
-          width: '64px',
-          height: '64px',
-          borderRadius: '50%',
-          background: 'radial-gradient(circle at 35% 35%, #c4864a, #7a4520)',
-          marginBottom: '32px',
-          boxShadow: '0 0 30px rgba(200, 169, 126, 0.3)',
-          animation: 'cookieSpin 2s ease-in-out infinite',
-          position: 'relative',
+          width: '320px',
+          height: '220px',
+          marginBottom: '28px',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          filter: 'drop-shadow(0 0 30px rgba(200, 169, 126, 0.22))',
+          animation: 'logoFloat 2.4s ease-in-out infinite',
           overflow: 'hidden',
         }}
       >
-        {/* Chip dots */}
-        {[
-          { top: '25%', left: '30%' },
-          { top: '55%', left: '60%' },
-          { top: '40%', left: '20%' },
-          { top: '65%', left: '35%' },
-        ].map((pos, i) => (
-          <div
-            key={i}
-            style={{
-              position: 'absolute',
-              width: '8px',
-              height: '7px',
-              borderRadius: '50%',
-              background: '#1a0a02',
-              top: pos.top,
-              left: pos.left,
-            }}
-          />
-        ))}
+        <img
+          src={activeLogo}
+          alt="Crumb House logo"
+          style={{
+            width: '138%',
+            height: 'auto',
+            maxWidth: 'none',
+            display: 'block',
+            transform: 'translateY(-3%) scale(1.08)',
+            transformOrigin: 'center center',
+          }}
+        />
       </div>
 
       {/* Loading text */}
@@ -190,9 +170,9 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
       </div>
 
       <style>{`
-        @keyframes cookieSpin {
-          0%, 100% { transform: rotate(0deg); }
-          50% { transform: rotate(180deg); }
+        @keyframes logoFloat {
+          0%, 100% { transform: translateY(0) scale(1); }
+          50% { transform: translateY(-6px) scale(1.02); }
         }
       `}</style>
     </div>

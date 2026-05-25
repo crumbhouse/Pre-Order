@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTheme } from 'next-themes';
 import { Sun, Moon } from 'lucide-react';
+import Logo from '../../assets/Logo.png';
+import LogoDark from '../../assets/Logo_Dark.png';
 
 interface NavbarProps {
   onPreOrderClick: () => void;
@@ -31,6 +33,7 @@ export function Navbar({ onPreOrderClick }: NavbarProps) {
     { label: 'Nutrition', href: '#nutrition' },
     { label: 'Story', href: '#why' },
   ];
+  const activeLogo = mounted && theme === 'dark' ? LogoDark : Logo;
 
   return (
     <>
@@ -61,47 +64,42 @@ export function Navbar({ onPreOrderClick }: NavbarProps) {
           {/* Logo */}
           <a
             href="#"
-            style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '10px' }}
+            style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '14px' }}
           >
             <div
               style={{
-                width: '32px',
-                height: '32px',
-                borderRadius: '50%',
-                background: 'radial-gradient(circle at 35% 35%, #c4864a, #7a4520)',
-                boxShadow: '0 0 15px rgba(196, 134, 74, 0.4)',
-                flexShrink: 0,
+                width: '68px',
+                height: '52px',
                 position: 'relative',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0,
                 overflow: 'hidden',
               }}
             >
-              {[
-                { top: '25%', left: '28%' },
-                { top: '55%', left: '55%' },
-                { top: '42%', left: '18%' },
-              ].map((p, i) => (
-                <div
-                  key={i}
-                  style={{
-                    position: 'absolute',
-                    width: '5px',
-                    height: '4px',
-                    borderRadius: '50%',
-                    background: '#1a0a02',
-                    top: p.top,
-                    left: p.left,
-                  }}
-                />
-              ))}
+              <img
+                src={activeLogo}
+                alt="Crumb House logo"
+                style={{
+                  width: '155%',
+                  height: 'auto',
+                  maxWidth: 'none',
+                  display: 'block',
+                  transform: 'translateY(-2%) scale(1.08)',
+                  transformOrigin: 'center center',
+                }}
+              />
             </div>
-            <div>
+            <div style={{ display: 'flex', alignItems: 'baseline', gap: '4px' }}>
               <span
                 style={{
                   fontFamily: 'Playfair Display, serif',
                   fontWeight: 700,
-                  fontSize: '18px',
+                  fontSize: '20px',
                   color: 'var(--crumb-text)',
                   letterSpacing: '1px',
+                  lineHeight: 1,
                 }}
               >
                 CRUMB{' '}
@@ -111,9 +109,10 @@ export function Navbar({ onPreOrderClick }: NavbarProps) {
                   fontFamily: 'Playfair Display, serif',
                   fontWeight: 400,
                   fontStyle: 'italic',
-                  fontSize: '18px',
+                  fontSize: '20px',
                   color: '#c8a97e',
                   letterSpacing: '1px',
+                  lineHeight: 1,
                 }}
               >
                 HOUSE
